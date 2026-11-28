@@ -1538,49 +1538,6 @@
     .decision .wf .arrow { margin: 1.1rem 0 1.2rem; transform: rotate(90deg); }
 }
 
-/* Hero as a timeline: one line runs through the three limits in the order we tried them;
-   the last dot (the monthly quota) is orange */
-.hm-grid { position: relative; }
-.hm-grid::before {
-    content: ''; position: absolute; z-index: 0; top: 6px; height: 2px;
-    left: calc((100% - 2.5rem) / 6); right: calc((100% - 2.5rem) / 6);
-    background: linear-gradient(to right, rgba(var(--primary-rgb), 0.18), rgba(var(--primary-rgb), 0.18) 60%, var(--highlight-color));
-}
-.hm-card .hm-step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; margin-bottom: 0.9rem; }
-.hm-card .hm-step i { width: 14px; height: 14px; border-radius: 50%; background: var(--background-alt); border: 2px solid rgba(var(--primary-rgb), 0.3); box-sizing: border-box; }
-.hm-card.c3 .hm-step i { background: var(--highlight-color); border-color: var(--highlight-color); box-shadow: 0 0 0 4px rgba(255, 122, 26, 0.18); }
-.case-study .hm-card .hm-step em { font-style: normal; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; color: rgba(var(--primary-rgb), 0.55); }
-.case-study .hm-card.c3 .hm-step em { color: var(--highlight-color); }
-@media (max-width: 767px) {
-    .hm-grid::before { display: none; }
-    .hm-card { grid-template-rows: 1fr auto auto 1fr; }
-    .hm-card svg { grid-column: 1; grid-row: 1 / span 4; }
-    .hm-card .hm-step { grid-column: 2; grid-row: 2; flex-direction: row; justify-content: flex-start; margin: 0 0 0.3rem; }
-    .hm-card .hm-step i { width: 10px; height: 10px; }
-    .hm-card b { grid-column: 2; grid-row: 3; align-self: start; }
-    .hm-card > span:not(.hm-step) { grid-column: 2; grid-row: 4; align-self: start; }
-}
-
-
-/* Hero on phones: a vertical timeline. Each stage stacks date, title, line and its screen;
-   a line runs down the left from dot to dot, turning orange into the last stage */
-@media (max-width: 767px) {
-    .hm-grid { grid-template-columns: 1fr; gap: 1.75rem; padding-left: 1.6rem; }
-    .hm-grid::before { display: none; }
-    .hm-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
-    .hm-card .hm-step { position: static; flex-direction: row; gap: 0; margin: 0 0 0.2rem; }
-    .hm-card .hm-step i { position: absolute; left: -1.6rem; top: 0.15rem; width: 14px; height: 14px; }
-    .hm-card::before {
-        content: ''; position: absolute; left: calc(-1.6rem + 6px); top: 1.2rem; bottom: -1.75rem; width: 2px;
-        background: rgba(var(--primary-rgb), 0.18);
-    }
-    .hm-card.c2::before { background: linear-gradient(to bottom, rgba(var(--primary-rgb), 0.18), var(--highlight-color)); }
-    .hm-card.c3::before { display: none; }
-    .hm-card b { order: 2; margin-top: 0; font-size: 1.0625rem; }
-    .hm-card > span:not(.hm-step) { order: 3; margin-top: 0.15rem; font-size: 0.9375rem; }
-    .hm-card svg { order: 4; width: 100%; max-width: 22rem; margin-top: 0.75rem; }
-}
-
 /* Phones: screenshots sit on the same grey canvas as the desktop images, with room around them,
    and the note pins sit on the screen's edge instead of on its content */
 @media (max-width: 767px) {
@@ -1681,3 +1638,50 @@ svg :is([fill="#fde4d0"], [fill="#fbd8bd"], [fill="#fff4ec"]) { fill: var(--g-o-
 .qs-seg.vip { background: linear-gradient(180deg, rgba(255, 122, 26, 0.9), rgba(255, 122, 26, 0.65)); border-color: rgba(255, 122, 26, 0.95); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px rgba(255, 122, 26, 0.18); }
 .qs-seg.addon { background: linear-gradient(180deg, rgba(255, 122, 26, 0.3), rgba(255, 122, 26, 0.16)); border-color: rgba(255, 122, 26, 0.5); }
 .qs-seg.boost { background: linear-gradient(180deg, color-mix(in srgb, var(--highlight-color-secondary) 60%, transparent), color-mix(in srgb, var(--highlight-color-secondary) 35%, transparent)); border-color: color-mix(in srgb, var(--highlight-color-secondary) 85%, transparent); }
+
+/* Before/after cards: images share row 1, captions row 2, so the arrow centres on the images */
+@media (min-width: 768px) {
+    .decision .wf { grid-template-rows: auto auto; row-gap: 0; align-items: center; }
+    .decision .wf .wf-side { display: contents; }
+    .decision .wf .wf-side:first-child > svg { grid-area: 1 / 1; }
+    .decision .wf .wf-side:first-child > figcaption { grid-area: 2 / 1; }
+    .decision .wf .wf-side:last-child > svg { grid-area: 1 / 3; }
+    .decision .wf .wf-side:last-child > figcaption { grid-area: 2 / 3; }
+    .decision .wf .wf-side > figcaption { text-align: center; align-self: start; }
+    .decision .wf .arrow { grid-area: 1 / 2; align-self: center; margin-top: 0; }
+}
+
+/* Hero: what employers did at zero. A repost drops in with 15 more; the clock turns and 8 come back; VIP drops in with 200 */
+.hero-move .hm-card svg .hm-drop { animation: hmDrop var(--dur) cubic-bezier(.4, 0, .2, 1) infinite; }
+@keyframes hmDrop { 0%, 18% { opacity: 0; transform: translateY(-30px); } 30%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+.hero-move .hm-card svg .hm-turn { transform-origin: 50% 100% !important; animation: hmTurn var(--dur) linear infinite; }
+@keyframes hmTurn { 0%, 10% { transform: rotate(0deg); } 50%, 100% { transform: rotate(360deg); } }
+.hero-move .hm-card svg .hm-zero { animation: hmZero var(--dur) ease infinite; }
+@keyframes hmZero { 0%, 14% { opacity: 0; } 16%, 50% { opacity: 1; } 54%, 100% { opacity: 0; } }
+.hero-move .hm-card svg .hm-back { opacity: 0; animation: hmBack var(--dur) ease infinite; }
+@keyframes hmBack { 0%, 50% { opacity: 0; transform: scale(0.6); } 56%, 90% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .hero-move .hm-card svg .hm-zero { opacity: 0; }
+    .hero-move .hm-card svg .hm-back { opacity: 1; }
+}
+
+/* Per job: the job's own 15 run out first, then the repost brings a fresh 15 */
+.hero-move .hm-card svg .hm-full { animation: hmFull var(--dur) ease infinite; }
+@keyframes hmFull { 0%, 14% { opacity: 1; } 16%, 92% { opacity: 0; } 96%, 100% { opacity: 1; } }
+.hero-move .hm-card svg .hm-empty { opacity: 0; animation: hmEmpty var(--dur) ease infinite; }
+@keyframes hmEmpty { 0%, 14% { opacity: 0; } 16%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .hero-move .hm-card svg .hm-full { opacity: 0; }
+    .hero-move .hm-card svg .hm-empty { opacity: 1; }
+}
+
+/* Calendar: its page keeps flipping while employers wait, the month version of the turning clock */
+.hero-move .hm-card svg .hm-flip { transform-origin: 50% 0 !important; animation: calFlip var(--dur) ease-in-out infinite; }
+.decision .dk-flip { transform-origin: 50% 0 !important; animation-name: calFlip; animation-timing-function: ease-in-out !important; }
+@keyframes calFlip {
+    0%, 10% { transform: none; opacity: 1; }
+    14% { transform: scaleY(0); opacity: 0.3; } 15%, 22% { transform: none; opacity: 1; }
+    26% { transform: scaleY(0); opacity: 0.3; } 27%, 34% { transform: none; opacity: 1; }
+    38% { transform: scaleY(0); opacity: 0.3; } 39%, 46% { transform: none; opacity: 1; }
+    50% { transform: scaleY(0); opacity: 0.3; } 51%, 100% { transform: none; opacity: 1; }
+}

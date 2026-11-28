@@ -724,3 +724,54 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
         window.addEventListener('resize', function () { size(); update(); moveThumb(); });
     });
 })();
+
+// Case studies: looping figure animations wait until the figure scrolls into view, then play from the start
+(function () {
+    var main = document.querySelector('main.case-study');
+    if (!main || !('IntersectionObserver' in window)) return;
+    // the outermost figure card wins, so a card that lays out its parts with display: contents still has a box to observe
+    var ROOTS = ['.hero-move', '.hero-chat', '.decision', '.sitemap', '.ws-fig', '.chart', '.matrix', '.timeline', '.qstack', '.case-study-image', 'figure', '[role="img"]'];
+    var roots = new Set();
+    main.querySelectorAll('*').forEach(function (el) {
+        var name = getComputedStyle(el).animationName;
+        if (!name || name === 'none') return;
+        for (var i = 0; i < ROOTS.length; i++) {
+            var r = el.closest(ROOTS[i]);
+            if (r && main.contains(r) && getComputedStyle(r).display !== 'contents') { roots.add(r); return; }
+        }
+    });
+    if (!roots.size) return;
+    roots.forEach(function (r) { r.classList.add('anim-wait'); });
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            io.unobserve(e.target);
+            e.target.classList.remove('anim-wait');
+            if (e.target.getAnimations) {
+                e.target.getAnimations({ subtree: true }).forEach(function (a) {
+                    if (a instanceof CSSAnimation) { try { a.currentTime = 0; } catch (err) {} }
+                });
+            }
+        });
+    }, { threshold: 0.35 });
+    roots.forEach(function (r) { io.observe(r); });
+})();
+
+// Hero counters: a chip with data-count-from ticks down to 0 in step with its CSS loop (first 14% of each cycle)
+(function () {
+    var nums = document.querySelectorAll('[data-count-from]');
+    if (!nums.length || !document.getAnimations) return;
+    var END = 0.14;
+    function tick() {
+        nums.forEach(function (t) {
+            var g = t.parentNode, from = +t.getAttribute('data-count-from');
+            var a = g.getAnimations().filter(function (x) { return x.animationName === 'hmFull'; })[0];
+            if (!a) return;
+            var dur = a.effect.getTiming().duration, p = ((a.currentTime || 0) % dur) / dur;
+            var v = p < END ? Math.ceil(from * (1 - p / END)) : (p > 0.9 ? from : 0);
+            if (t.textContent !== String(v)) t.textContent = v;
+        });
+        requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+})();

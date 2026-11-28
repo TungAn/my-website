@@ -2677,3 +2677,6 @@ main > section:not(#intro) > h2 + * {
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 14px var(--glass-edge);
 }
+
+/* Figure animations hold on their first frame until the figure scrolls into view (script.js) */
+.anim-wait, .anim-wait *, .anim-wait *::before, .anim-wait *::after { animation-play-state: paused !important; }
