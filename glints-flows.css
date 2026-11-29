@@ -585,3 +585,14 @@
 .proto.fx.is-phone .proto-win { background: #000; }
 .proto.fx.is-phone .fx-stage { background: linear-gradient(#fff 0 50%, #000 50%); }
 .fv-nav { bottom: -1px; height: 49px; }
+
+/* Equal padding on every side of the flow card; the caption box is sized by script to the longest caption */
+.proto.fx { padding: 1.25rem; }
+.case-study .fx p.proto-cap { display: flex; align-items: center; justify-content: center; min-height: 0; }
+@media (max-width: 767px) { .proto.fx { padding: 0.8rem; } }
+
+/* Taller phone screen: 360 x 800 */
+.fv { height: 800px; }
+.fv-jd b.sub { margin-top: 10px; }
+/* Jumping ahead: anything from an earlier step shows at once instead of waiting for its entrance delay */
+.fx-canvas.at-1 .on0, .fx-canvas.at-2 .on1, .fx-canvas.at-3 .on2, .fx-canvas.at-4 .on3, .fx-canvas.at-5 .on4 { transition-delay: 0s !important; }

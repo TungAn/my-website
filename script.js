@@ -989,7 +989,20 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
                 point(t);
             }
         });
-        new ResizeObserver(function () { if (n >= 0) camera(focus(n)[0]); }).observe(stage);
+        // Reserve the height of the longest caption, so the card's bottom space stays the same on every step
+        function fitCap() {
+            if (!cap) return;
+            var probe = cap.cloneNode(false);
+            probe.removeAttribute('aria-live');
+            probe.setAttribute('aria-hidden', 'true');
+            probe.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:' + cap.clientWidth + 'px';
+            cap.parentNode.appendChild(probe);
+            var h = 0;
+            chips.forEach(function (c) { probe.textContent = c.dataset.cap || ''; h = Math.max(h, probe.offsetHeight); });
+            probe.remove();
+            cap.style.minHeight = h + 'px';
+        }
+        new ResizeObserver(function () { if (n >= 0) camera(focus(n)[0]); fitCap(); }).observe(stage);
         if (small.addEventListener) small.addEventListener('change', function () { camera(focus(n)[0]); });
         new IntersectionObserver(function (es) {
             es.forEach(function (e) {
