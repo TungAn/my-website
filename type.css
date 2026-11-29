@@ -1,8 +1,7 @@
 /* ===== Type system: Manrope for headlines, DM Sans for text =====
    Loaded after every other stylesheet. Headlines are Medium with tight, em-based tracking,
    so the tightness scales with size. No italics anywhere.
-   Figures that mock up Glints screens (.fx-canvas, .ws-fig, .hero-data, .hero-move, .hm-card)
-   keep Inter on purpose: they stand in for the product's own UI. */
+   Figures and coded mock-ups use the text face too, so the whole page is one family. */
 
 :root {
     --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -16,6 +15,14 @@ body {
 
 /* Buttons and inputs don't inherit by default */
 button, input, select, textarea { font-family: inherit; }
+
+/* Bold inside text: DM Sans 700 reads too heavy next to the 400 body, so Semibold */
+strong, b { font-weight: 600; }
+
+/* Figures, hero animations and coded flow players (these set Inter in their own files) */
+.hero-chat, .hero-data, .hero-move, .hm-card, .ws-fig, .fx-canvas {
+    font-family: var(--font-text);
+}
 
 /* ----- Headlines ----- */
 h2,
