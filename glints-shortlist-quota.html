@@ -83,14 +83,14 @@
                 </div>
                 <div class="meta-item">
                     <h3>Platform</h3>
-                    <p>Employer web and app</p>
+                    <p>Employer web</p>
                 </div>
             </div>
 
             <div class="case-study-content">
-                <p>On Glints, employers review applicants for free. They pay when they want to reach someone: to start a chat, see contact details or open a resume. We call that a shortlist, and the limit on shortlists is how the marketplace makes money.</p>
-                <p>I led the employer-side design with the monetization PMs, to make the limit feel clear and fair, so that reaching it felt like a natural moment to upgrade, not a punishment.</p>
-                <p>The old limit was set per job, so when employers ran out, they could simply post the same job again, which made reposting cheaper than paying. We moved the limit to the company, first as a daily limit in a pilot and then as a monthly quota, both showing employers how much they have left and letting them buy more right where they run out. In the end, the timing made the biggest difference: with a monthly reset, almost twice as many employers bought after hitting the limit, though they also posted fewer jobs.</p>
+                <p>On Glints, employers review applicants for free. They pay when they want to reach someone: to start a chat, see contact details or open a resume. Glints counts each of those actions as one shortlist, and the limit on shortlists is a core part of how the marketplace makes money.</p>
+                <p>I led the employer-side design alongside the monetization PMs. My goal was to make the limit feel clear and fair, so reaching it felt like a natural moment to upgrade, not a punishment.</p>
+                <p>The old limit was set per job, so when employers ran out, they could simply post the same job again, which made reposting cheaper than paying. I redesigned the limit to work at the company level, first as a daily limit in a pilot and then as a monthly quota. Both showed employers how much they had left and let them buy more right where they ran out. In the end, the timing made the biggest difference: with a monthly reset, nearly twice the share of employers bought after hitting the limit, though they also posted fewer jobs.</p>
 
                 <div class="hero-move" role="img" aria-label="Three limits and what employers did at zero. Per job: they reposted the same job for a new limit. Per day: the limit came back in 24 hours, easy to wait out. Per month: the limit came back next month, too long to wait, so they upgraded to VIP for 200 more.">
                     <div class="hm-grid" aria-hidden="true">
@@ -316,8 +316,8 @@
         <div class="case-study-section">
             <h2>A Limit Employers Could Step Around</h2>
             <p class="section-sub">The per-job limit was simple to explain, and just as simple to get around.</p>
-            <p>On paper, a limit per job looked fair, because a company hiring for more roles got more room. In practice, every new job came with a fresh allowance, so when employers ran out, they posted the same job again instead of thinking about a plan. In the control group of our 2026 test, about one in five jobs looked like a duplicate of a role the company already had open.</p>
-            <p>The first fix made it worse in a different way. In September 2025, a company-wide limit was added on top as a fraud control, with no change to the interface. Paying customers hit a wall they couldn't see, Sales couldn't explain how it reset, and within weeks it was loosened again. That set the design problem: close the loophole, but make the limit something employers can see and plan around.</p>
+            <p>On paper, a limit per job looked fair, because a company hiring for more roles got more room. In practice, every new job came with a fresh allowance, so when employers ran out, they posted the same job again instead of considering an upgrade. In the control group of the monthly quota test, about one in five jobs looked like a duplicate of a role the company already had open.</p>
+            <p>An earlier fix made things worse in a different way. In September 2025, a company-wide cap was added on top of the per-job limit as a fraud control, with no change to the interface. Paying customers hit a wall they couldn't see. Sales couldn't explain when it reset, and within weeks it was loosened again. That defined the design problem: replace the loophole with a limit employers can see and plan around.</p>
 
             <div class="takeaway">
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
@@ -328,7 +328,7 @@
         <div class="case-study-section">
             <h2>Experiment 1: A Daily Limit</h2>
             <p class="section-sub">It closed the loophole and lifted buying for a few weeks, then taught employers to wait.</p>
-            <p>To close the loophole, we counted shortlists for the whole company instead of each job, and tested it first as a daily limit in one region, Central Java.</p>
+            <p>The first visible version of that limit was daily. I moved the count from each job to the whole company and tested it in one region, Central Java.</p>
 
             <div class="decisions">
                 <div class="decision">
@@ -341,7 +341,7 @@
                     <div class="why"><b>Why the company</b><p>Posting the job again no longer gave a fresh allowance.</p></div>
                 </div>
             </div>
-            <p>The old paywall wasn't built for this. Every employer saw the same "Upgrade to VIP" message with the per-job rule in one line, and choosing a plan and paying happened on another page, one more step away from the candidate they wanted.</p>
+            <p>The old paywall wasn't built for this. Every employer saw the same "Upgrade to VIP" message, with the per-job rule squeezed into one line. Choosing a plan and paying happened on another page, one more step away from the candidate they wanted.</p>
 
             <div class="case-study-image">
                 <div class="anno-wrap">
@@ -351,12 +351,12 @@
                     </picture>
                     <span class="anno-pins" aria-hidden="true"><span class="anno-pin" style="left:0%;top:55%">1</span><span class="anno-pin" style="left:100%;top:65%">2</span><span class="anno-pin" style="left:100%;top:88%">3</span></span>
                 </div>
-                <ol class="anno-m" aria-hidden="true"><li>The same message for every employer</li><li>A per-job rule, explained in one line</li><li>Choosing a plan and paying happens somewhere else</li></ol>
-                <p class="image-caption">Before: one wall for every employer, and the upgrade happens somewhere else.</p>
+                <ol class="anno-m" aria-hidden="true"><li>The same message for every employer</li><li>A per-job rule, explained in one line</li><li>Choosing a plan and paying happened somewhere else</li></ol>
+                <p class="image-caption">Before: one wall for every employer, and the upgrade happened somewhere else.</p>
             </div>
 
-            <p>Employers hit the limit right when they want to reach a candidate, which is the best moment to offer more. Every extra step, like another page or a list of plans to compare, gives that intent time to fade, so the wall should suggest the one package that fits and let them pay right there. Other hiring apps we looked at work the same way.</p>
-            <p>My first direction still showed every plan side by side, then sent employers to a separate purchase page. It was complete, but it turned the moment of need into a comparison task.</p>
+            <p>Employers hit the limit right when they want to reach a candidate, which is the best moment to offer more. Every extra step, like another page or a list of plans to compare, gives that intent time to fade, so the wall should suggest the one package that fits and let them pay right there. Other hiring apps I looked at work the same way.</p>
+            <p>My first direction showed every plan side by side, then sent employers to a separate purchase page. It was complete, but it turned the moment of need into a comparison task.</p>
 
             <div class="options two">
                 <div class="option">
@@ -367,7 +367,7 @@
                 <div class="option chosen">
                     <span class="tag">Chosen direction</span>
                     <h4>Recommend the plan that fits, and pay in place</h4>
-                    <p>Why they hit the limit, what one plan changes, and the payment, in one modal over the candidate list.</p>
+                    <p>Why they hit the limit, what one plan unlocks, and the payment, in one modal over the candidate list.</p>
                 </div>
             </div>
 
@@ -381,7 +381,7 @@
 
             <p>In the pilot, this same modal opened wherever employers reached out to a candidate: from the candidate table, the profile or the chat.</p>
 
-            <p>Employers shouldn't find out about the limit only when the wall stops them, so they also needed a place to check it at any time. Your Benefits in the account menu shows what their plan allows, how much they've used today and how to get a higher limit, so the wall never comes as a surprise.</p>
+            <p>Employers shouldn't find out about the limit only when the wall stops them. They also needed a place to check it at any time. A page called Your Benefits, in the account menu, shows what their plan allows, how much they've used today and how to get a higher limit, so the wall never comes as a surprise.</p>
 
             <div class="case-study-image">
                 <div class="anno-wrap">
@@ -392,11 +392,11 @@
                     <span class="anno-pins" aria-hidden="true"><span class="anno-pin" style="left:100%;top:20%">1</span><span class="anno-pin" style="left:0%;top:51.5%">2</span><span class="anno-pin" style="left:100%;top:51.8%">3</span></span>
                 </div>
                 <ol class="anno-m" aria-hidden="true"><li>The next plan, one tap away</li><li>Every limit comes with a way to get more</li><li>Usage in plain sight, before the wall</li></ol>
-                <p class="image-caption">Your Benefits for a free employer. VIP and subscription employers see the same view with their own limits.</p>
+                <p class="image-caption">Your Benefits for a free employer. VIP and subscription-plan employers see the same view with their own limits.</p>
             </div>
 
 
-            <p>At first, it worked. In the first weeks, the share of free employers who hit the limit in a week rose from 22% to 38%, and the share who bought on the same day rose from 3% to 10%. One HR user even said they liked pacing their screening day by day.</p>
+            <p>At first, it worked. The share of free employers who hit the limit within a week rose from 22% to 38%, and the share who bought the same day they hit it rose from 3% to 10%. One HR user even said they liked spreading their screening across the day.</p>
 
             <div class="chart" role="img" aria-label="Central Java daily limit pilot, free companies. Hit the limit in a week: 22% under the per-job limit, 38% under the daily limit. Bought the same day: 3% under the per-job limit, 10% under the daily limit.">
                 <div class="chart-legend">
@@ -428,7 +428,7 @@
             </div>
             <p class="source">Free companies in Central Java, weekly active shortlisters, week of 27 Oct vs 17 Nov 2025.</p>
 
-            <p>But the daily limit had a catch. Tomorrow was never far away, so many employers simply waited for the next day instead of paying, and by February, self-serve billings in the region had dropped 39% from January. We tried smaller shortlist packs to make buying easier, but they sold little, so in May 2026 we rolled the pilot back.</p>
+            <p>But the daily limit had a catch. Tomorrow was never far away, so many employers simply waited for the next day instead of paying, and by February 2026, self-serve billings in the region had dropped 39% compared with January. I designed smaller shortlist packs to make buying easier, but they sold poorly, so in May 2026 the pilot was rolled back.</p>
 
             <div class="takeaway">
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 18h6M10 22h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -438,8 +438,8 @@
 
         <div class="case-study-section">
             <h2>Experiment 2: A Monthly Quota</h2>
-            <p class="section-sub">Keep one limit for the company, give it a longer reset, and decouple the wall from checkout.</p>
-            <p>For the monthly quota, we kept one limit for the whole company and changed two things. The first was the reset. A day was too easy to wait out, but if employers run out in the second week of a month, they have to wait weeks, which is a real cost when they're hiring.</p>
+            <p class="section-sub">Keep one limit for the company, give it a longer reset, and separate the wall from checkout.</p>
+            <p>For the monthly quota, I kept one limit for the whole company and changed two things. The first change was the reset. A day was too easy to wait out, but if employers run out in the second week of a month, they have to wait weeks, which is a real cost when they're hiring.</p>
             <p>The longer reset also made it possible to combine plans into one quota. The free allowance, VIP, subscriptions and add-ons all add to the same quota, each with its own expiry, while boosted jobs keep their own. This way, Glints can sell new package sizes without creating a new limit every time.</p>
 
             <figure class="qstack" aria-label="One shortlist quota for the company: 15 free, plus 200 from a VIP plan, plus 50 from an add-on pack, 265 in total. Free refills monthly, VIP lasts for the plan's length, and the add-on lasts 30 days. A boosted job gets its own quota for that job only, for 3 to 14 days.">
@@ -459,7 +459,7 @@
                     </div>
                 </div>
             </figure>
-            <p>The second change was the wall. In the pilot, the wall and the checkout shared one modal, which left room for only one plan. But we wanted to show more than one package together, like VIP and a subscription. To make the wall more personalized and flexible, I decoupled it from the purchase modal. Now it can show the packages that fit each employer, and the checkout opens after they pick one.</p>
+            <p>The second change was the wall. In the pilot, the wall and the checkout shared one modal, which could show only one plan. But I wanted to show more than one package together, like VIP and a subscription. To make the wall more flexible and better tailored to each employer, I separated it from the purchase modal. Now it can show the packages that fit each employer, and the checkout opens after they pick one.</p>
 
             <div class="decisions">
                 <div class="decision">
@@ -478,11 +478,11 @@
                         <span class="arrow" aria-hidden="true"></span>
                         <figure class="wf-side"><svg viewBox="0 0 190 130" aria-hidden="true"><rect x="0.5" y="0.5" width="189" height="129" rx="11.5" fill="#f3f3f1"/><rect x="14" y="27" width="162" height="34" rx="8" fill="#fde4d0" stroke="#ff7a1a" stroke-width="1.5"/><text x="25" y="47.5" font-size="10.5" font-weight="700" fill="#2b2b2b">VIP</text><text x="165" y="47.5" text-anchor="end" font-size="10.5" font-weight="700" fill="#ff7814">Rp 290.000</text><rect x="14" y="69" width="162" height="34" rx="8" fill="#fff" stroke="#e2e2de"/><text x="25" y="89.5" font-size="10.5" font-weight="700" fill="#2b2b2b">Subscription</text><text x="165" y="89.5" text-anchor="end" font-size="10.5" font-weight="700" fill="#2b2b2b">Rp 800.000</text></svg><figcaption>Monthly: packages side by side</figcaption></figure>
                     </div>
-                    <div class="why"><b>Why decouple the wall</b><p>On its own, the wall can show the packages that fit each employer.</p></div>
+                    <div class="why"><b>Why separate the wall</b><p>On its own, the wall can show the packages that fit each employer.</p></div>
                 </div>
             </div>
 
-            <p>We also brought the quota to more touchpoints, and chose each entry point by how often employers use it, from the candidate table and profile to the chat and the plans page.</p>
+            <p>I also brought the quota to more places, choosing each entry point based on how often employers use it: the candidate table, the profile, the chat and the plans page.</p>
 
             <div class="scrolly">
                 <div class="sc-stage">
@@ -503,7 +503,7 @@
                 </div>
             </div>
 
-            <p>With quota coming from several plans, employers need to see what they have. So I turned the old Your Benefits page into a quota tracker, with one total and each source and its expiry underneath. It sits above the candidate table, where employers shortlist, and a short tooltip explains the change the first time they see it.</p>
+            <p>With quota coming from several plans, employers need to see what they have. So I turned the old Your Benefits page into a quota tracker: one total, with each source and its expiry underneath. It sits above the candidate table, where employers shortlist, and a short tooltip explains the change the first time they open it.</p>
 
             <div class="case-study-image">
                 <div class="anno-wrap">
@@ -529,7 +529,7 @@
                 <p class="image-caption">The quota above the candidate table, with the tooltip employers see once.</p>
             </div>
 
-            <p>This time the results held up. In the A/B test, about as many free employers hit the limit as with the per-job version (38% vs 36%), but almost twice as many bought after hitting it (36% vs 20%). Billings per company also went up about 9%, though we treat that as directional because the two groups weren't fully even before the test. The test compared the whole monthly experience with the per-job one, so it doesn't separate the longer reset from the new wall.</p>
+            <p>This time the results held up. In the A/B test, about the same share of free employers hit the limit as under the per-job limit (38% vs 36%), but nearly twice the share bought after hitting it (36% vs 20%). Billings per company also went up about 9%, though I read that as directional, because the two groups weren't fully balanced before the test. The test compared the whole monthly experience with the per-job one, so it doesn't separate the longer reset from the new wall.</p>
 
             <div class="chart" role="img" aria-label="Monthly quota A/B test, free companies. Reached the limit: 36% with the per-job limit, 38% with the monthly quota. Bought after hitting the limit: 20% with the per-job limit, 36% with the monthly quota.">
                 <div class="chart-legend">
@@ -569,15 +569,15 @@
 
         <div class="case-study-section">
             <h2>The Trade-off: More Buyers, Fewer Jobs</h2>
-            <p class="section-sub">We watched this from the start, because in a marketplace, a gain on one side usually costs the other.</p>
-            <p>Employers in the monthly test posted 36% fewer jobs, even after removing duplicates, and shortlisted about a third fewer candidates. About the same share still shortlisted at least once, so employers were posting fewer jobs, not leaving Glints. Candidates felt it too, with fewer jobs getting a shortlist within a week (64% vs 79%). So buying alone can't judge the quota. Its size also has to keep enough shortlists going to candidates.</p>
-            <p>Most of the drop came from companies that used to post six or more jobs and didn't buy, while companies that paid posted 12% more. The rollout isn't decided yet: the test is still running, and the PM makes the final call. My view is to roll out, but give the heaviest posters extra quota or a bigger package, instead of loosening the limit for everyone.</p>
+            <p class="section-sub">In a marketplace, a gain on one side usually impacts the other side.</p>
+            <p>Employers in the monthly test posted 36% fewer jobs, even after removing duplicates, and shortlisted about a third fewer candidates. About the same share of employers still shortlisted at least once, which suggests employers were posting fewer jobs, not leaving Glints. Candidates saw it too: the share of jobs that got a shortlist within a week fell from 79% to 64%. So purchase rate alone can't tell us whether the quota works. The size also has to keep enough shortlists flowing to candidates.</p>
+            <p>Most of the drop came from companies that used to post six or more jobs and didn't buy, while companies that paid posted 12% more jobs. The rollout isn't decided yet. The A/B test is still running, and we're continuing to measure performance before rolling out. I'd roll it out, but personalize the quota depending on the company type and how many jobs it posts, so it isn't too generous for some and too limited for others.</p>
         </div>
 
         <div class="case-study-section">
             <h2>Why the Rest Didn't Buy</h2>
-            <p class="section-sub">After launch, we also interviewed employers who hit the monthly limit but didn't buy, to understand their intentions and the reasons behind their decision.</p>
-            <p><strong>The rule wasn't clear.</strong> Some of them were existing employers who were used to the old limit per job, so they still expected each job to come with its own shortlists.</p>
+            <p class="section-sub">After the monthly test, we run continuous interviews targeting employers who hit the monthly limit but didn't buy, to understand why.</p>
+            <p><strong>The rule wasn't clear.</strong> Some of them were existing employers who were used to the old per-job limit, so they still expected each job to come with its own shortlists.</p>
             <p><strong>The person who hits the limit is often not the one who pays.</strong> Most of them needed approval from a manager or the owner, and what held them back was making the case for it, not the price itself. For a recruiter who pays with their own money, the price did matter.</p>
 
             <div class="quotes">
@@ -587,7 +587,7 @@
                 </div>
             </div>
 
-            <p><strong>The real competitor is a free workaround.</strong> When they hit the limit, they went back to channels they already had, like social media job groups or their own HR team, which cost them time instead of money. And since one monthly size can't fit both a staffing agency and a small business that hires a few times a year, the reset simply brought them back each month without changing their decision.</p>
+            <p><strong>The real competitor is a free workaround.</strong> When they hit the limit, they went back to channels they already had, like social media job groups or their own HR team, which cost them time instead of money. And since one monthly quota can't fit both a staffing agency and a small business that hires a few times a year, the reset only brought them back to the same decision each month.</p>
 
             <div class="takeaway">
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 18h6M10 22h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -597,8 +597,8 @@
 
         <div class="case-study-section">
             <h2>What I'd Design Next</h2>
-            <p class="section-sub">Keep the limit, but make it clearer and fit it to how each team hires.</p>
-            <p>The next step is to keep the limit but make it easier to understand and act on, by explaining the change clearly to employers who still think in jobs, and by helping the recruiter who hits the wall make the case to whoever approves the budget.</p>
+            <p class="section-sub">Keep the limit, but make it clearer and match it to how each team hires.</p>
+            <p>The next step is to keep the limit but make it easier to understand and act on. That means explaining the change clearly to employers who still think in jobs, and helping the recruiter who hits the wall make the case to whoever approves the budget.</p>
             <p>The offer should also follow how each team hires, with more room for companies that post a lot and a smaller, shorter option for teams that only hire now and then. And it has to stay balanced with the candidate side, because if the limit is too tight, fewer candidates get shortlisted, and that hurts the experience for the whole marketplace.</p>
         </div>
 
@@ -608,10 +608,10 @@
                 <ul>
                     <li><strong>The reset timing shapes behavior.</strong> With a daily limit, employers simply waited until the next day. With a monthly one, waiting cost too much, so more of them paid. The timing mattered as much as the screens.</li>
                     <li><strong>The limit is the best place to sell.</strong> Employers hit it right when they want to reach more candidates, so that's where the offer belongs. And the offer should fit who they are: VIP for a free employer, a bigger plan or an add-on for a VIP.</li>
-                    <li><strong>Monetization is a marketplace decision.</strong> Every gain on one side has a cost on the other, so we measured both from the start.</li>
+                    <li><strong>Monetization is a marketplace decision.</strong> Every gain on one side has a cost on the other, so I made sure both were measured from the start.</li>
                 </ul>
             </div>
-            <p class="credits">Built with the monetization PMs, who set the model and ran the experiments; our data analyst; the employer web engineers; Commercial, who owned pricing and quota sizes; and everyone who helped with the interviews after launch.</p>
+            <p class="credits">Built with the monetization PMs, who set the model and ran the experiments; the data analyst; the employer web engineers; the Commercial team, who owned pricing and quota sizes; and everyone who helped with the interviews after the test.</p>
         </div>
 
         <div class="case-study-nav">
