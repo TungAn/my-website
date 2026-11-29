@@ -86,14 +86,15 @@
 /* The orange ring is the tile rect's own stroke, not a box-shadow on the <svg>: WebKit (every iPhone browser)
    clips a box-shadow on a rounded SVG, so the ring came out cut at the sides. */
 .ws-steps svg, .ws-path .stage svg { overflow: visible; }
+/* A thin resting outline keeps the tiles visible on the light glass panel; it turns orange when highlighted */
 .ws-steps svg > rect:first-child,
-.ws-path .stage svg > rect:first-child { stroke: var(--highlight-color); stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-opacity: 0; }
+.ws-path .stage svg > rect:first-child { stroke: rgba(var(--primary-rgb), 0.12); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .ws-steps svg > rect:first-child { animation: wsRing 7.5s ease-in-out infinite; }
 .ws-steps li:nth-child(2) svg > rect:first-child { animation-delay: 1.5s; }
 .ws-steps li:nth-child(3) svg > rect:first-child { animation-delay: 3s; }
 .ws-steps li:nth-child(4) svg > rect:first-child { animation-delay: 4.5s; }
 .ws-steps li:nth-child(5) svg > rect:first-child { animation-delay: 6s; }
-@keyframes wsRing { 0%, 2% { stroke-opacity: 0; } 6%, 18% { stroke-opacity: 1; } 22%, 100% { stroke-opacity: 0; } }
+@keyframes wsRing { 0%, 2% { stroke: rgba(var(--primary-rgb), 0.12); stroke-width: 1px; } 6%, 18% { stroke: var(--highlight-color); stroke-width: 1.5px; } 22%, 100% { stroke: rgba(var(--primary-rgb), 0.12); stroke-width: 1px; } }
 .case-study .ws-steps li b { animation: wsTitle 7.5s ease-in-out infinite; }
 @keyframes wsTitle { 0%, 2% { color: var(--primary-color); } 6%, 18% { color: var(--highlight-color); } 22%, 100% { color: var(--primary-color); } }
 .case-study .ws-steps li:nth-child(2) b { animation-delay: 1.5s; }
@@ -120,7 +121,7 @@
     display: inline-flex; align-items: center; padding: 0.45rem 0.95rem; border-radius: 999px;
     font-size: 0.8125rem; line-height: 1.25; font-weight: 500; color: #fff;
     background: linear-gradient(135deg, rgba(255, 140, 40, 0.95), rgba(255, 107, 0, 0.82));
-    -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: none; backdrop-filter: none; /* see the WebKit note in glints-case-study.css */
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 4px 14px rgba(255, 107, 0, 0.28);
 }
 .case-study .ws-sig p.ws-cap { margin: 0 0 0.7rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; text-align: center; color: rgba(var(--primary-rgb), 0.55); }
@@ -131,7 +132,11 @@
 .sg-gap { animation: sgGap 3s ease-in-out infinite; }
 @keyframes sgGap { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 @media (max-width: 767px) {
-    .ws-sig { grid-template-columns: 1fr 1fr; align-items: start; }
+    /* Stacked: the two tiles stay a modest size and sit centred under the chips, instead of filling the panel */
+    .ws-sig { grid-template-columns: 1fr 1fr; column-gap: 1.25rem; align-items: start; }
+    .ws-sig > figure { width: 100%; max-width: 11rem; }
+    .ws-sig > figure:nth-of-type(1) { justify-self: end; }
+    .ws-sig > figure:nth-of-type(2) { justify-self: start; }
     .ws-sig > .ws-col-chips { grid-column: 1 / -1; }
     .ws-sig > .ws-arrow { grid-column: 1 / -1; margin: 0.2rem auto; transform: rotate(90deg); }
 }
@@ -141,7 +146,7 @@
 .ws-path { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 3.2rem !important; }
 .ws-path .stage { text-align: center; }
 .ws-path .stage svg { border-radius: 7.5% / 10.9%; }
-.ws-path .stage.now svg > rect:first-child { stroke-opacity: 1; }
+.ws-path .stage.now svg > rect:first-child { stroke: var(--highlight-color); stroke-width: 1.5px; }
 .case-study .ws-path .when { display: block; height: 1rem; line-height: 1rem; margin-bottom: 0.7rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; color: rgba(var(--primary-rgb), 0.55); }
 .case-study .ws-path .now .when { color: var(--highlight-color); }
 .case-study .ws-path .stage.now .ws-label { color: var(--primary-color); }

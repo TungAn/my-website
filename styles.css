@@ -2673,7 +2673,8 @@ main > section:not(#intro) > h2 + * {
     background-image: var(--role-icon), var(--glass-bg);
     background-size: 18px 18px, cover;
     background-position: center, center;
-    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    /* No backdrop-filter on small tiles: WebKit (every iPhone browser) clips or mis-rounds them, and on a flat background the blur shows nothing. */
+    -webkit-backdrop-filter: none; backdrop-filter: none;
     border: 1px solid var(--glass-border);
     box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 14px var(--glass-edge);
 }
