@@ -2680,3 +2680,83 @@ main > section:not(#intro) > h2 + * {
 
 /* Figure animations hold on their first frame until the figure scrolls into view (script.js) */
 .anim-wait, .anim-wait *, .anim-wait *::before, .anim-wait *::after { animation-play-state: paused !important; }
+
+/* ===== How I Work: numbered rows, the numerals themselves are glass =====
+   Each numeral has a translucent fill that fades downward, no outline. On hover an orange light fills the part
+   of the numeral nearest the pointer and glows outward (script.js sets --mx / --my). */
+#expertise .expertise-grid {
+    display: block;
+    border-top: 1px solid rgba(var(--primary-rgb), 0.1);
+}
+
+#expertise .expertise-item {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(var(--primary-rgb), 0.1);
+}
+
+#expertise .expertise-content h3 {
+    margin: 0.2rem 0 0.5rem;
+}
+
+.ex-num {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 3rem;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: transparent;
+    /* Light theme: frosted glass, a grey tint that fades downward, lit from the top */
+    background: linear-gradient(170deg, rgba(17, 17, 17, 0.17) 5%, rgba(17, 17, 17, 0.05) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 1)) drop-shadow(0 8px 14px rgba(17, 17, 17, 0.08));
+    user-select: none;
+}
+
+[data-theme='dark'] .ex-num {
+    /* Dark theme: smoked glass, brighter at the top */
+    background-image: linear-gradient(170deg, rgba(255, 255, 255, 0.3) 5%, rgba(255, 255, 255, 0.06) 90%);
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+}
+
+/* Orange light, clipped to the numeral and centred on the pointer */
+.ex-num::after {
+    content: attr(data-n);
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    background: radial-gradient(56px circle at var(--mx, 100%) var(--my, 40%), rgba(255, 150, 60, 1), rgba(255, 107, 0, 0.45) 45%, rgba(255, 107, 0, 0) 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 10px rgba(255, 122, 26, 0.55));
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #expertise .expertise-item:hover .ex-num::after {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    #expertise .expertise-item {
+        grid-template-columns: 3.25rem 1fr;
+        gap: 1rem;
+        padding: 1.75rem 0;
+    }
+    .ex-num { font-size: 2.25rem; }
+    #expertise .expertise-content h3 { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ex-num::after { transition: none; }
+}

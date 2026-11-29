@@ -1053,3 +1053,21 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
     });
 })();
 
+
+// How I Work: the glass numeral glows on the side nearest the pointer
+function initNumberGlow() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('#expertise .expertise-item').forEach((item) => {
+        const tile = item.querySelector('.ex-num');
+        if (!tile) return;
+        item.addEventListener('pointermove', (e) => {
+            const r = tile.getBoundingClientRect();
+            const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+            const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+            tile.style.setProperty('--mx', `${px * 100}%`);
+            tile.style.setProperty('--my', `${py * 100}%`);
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initNumberGlow);
