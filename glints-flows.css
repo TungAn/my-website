@@ -801,3 +801,7 @@
 /* Closing feedback: Workspace candidate moves on, Quota upgrade lands */
 .fw-brow { --mh: 116px; }
 .fq-toast.fw-toast { left: 532px; bottom: 24px; }
+
+/* Quota table chat button: square, same as the Workspace table */
+.fq-cbtn { width: 34px; height: 30px; border-radius: 4px; }
+.fq-cbtn .ic { width: 18px; height: 18px; }
