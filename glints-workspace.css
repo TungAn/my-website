@@ -92,14 +92,14 @@
 .case-study .ws-steps b { display: block; margin-top: 0.75rem; font-size: 0.875rem; color: var(--primary-color); }
 .case-study .ws-steps span { display: block; margin-top: 0.2rem; font-size: 0.75rem; line-height: 1.4; color: rgba(var(--primary-rgb), 0.6); }
 @media (max-width: 767px) {
-    .ws-steps { grid-template-columns: 1fr; gap: 1.1rem; }
+    .ws-steps { grid-template-columns: 1fr; gap: 1.5rem; }
     .case-study .ws-steps li { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: 1rem; align-items: center; text-align: left; }
     .ws-steps li svg { grid-row: span 2; }
     .case-study .ws-steps b { margin-top: 0; align-self: end; }
     .case-study .ws-steps span { align-self: start; }
     .ws-steps li { container-type: normal; }
-    .case-study .ws-steps li + li::before { top: -1rem; left: 3.25rem; width: 1px; height: 0.8rem; }
-    .ws-steps li + li::after { top: calc(-0.2rem - 6px); left: calc(3.25rem - 2.5px); transform: rotate(135deg); }
+    .case-study .ws-steps li + li::before { top: -1.3rem; left: 3.25rem; width: 1px; height: 0.75rem; }
+    .ws-steps li + li::after { top: calc(-0.55rem - 6px); left: calc(3.25rem - 2.5px); transform: rotate(135deg); }
 }
 
 /* ----- Where the decision signals live: the profile has gaps, the CV has the full picture ----- */
