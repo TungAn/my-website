@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="styles.css?v=20261128anim">
     <link rel="stylesheet" href="case-study.css?v=toc1">
     <link rel="stylesheet" href="glints-case-study.css?v=20261129proto">
-    <link rel="stylesheet" href="glints-flows.css?v=37">
+    <link rel="stylesheet" href="glints-flows.css?v=42">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Google tag (gtag.js) -->
@@ -144,7 +144,7 @@
                                 <div class="fq-sort">
                                     <span class="sel"><i class="ic" data-i="sort"></i><b>Sort By:</b> Latest Activity <i class="ic" data-i="caret"></i></span>
                                     <span class="sp"></span>
-                                    <span class="fq-quota"><i class="ic" data-i="unlock"></i>Company Shortlist Quota: <b><span data-vals="1|1|1|0|0|0|200" data-delay="0|0|0|1700|0|0|700">1</span> left</b><i class="ic" data-i="info"></i></span>
+                                    <span class="fq-quota"><i class="ic" data-i="unlock"></i>Company Shortlist Quota: <b><span data-vals="1|1|1|0|0|0|0|200" data-delay="0|0|0|1700|0|0|0|600">1</span> left</b><i class="ic" data-i="info"></i></span>
                                 </div>
                                 <div class="fq-row fq-head"><span><i class="cb"></i></span><span></span><span>Info</span><span>Contact</span><span>Latest Position</span><span>Education</span><span>Date</span><span class="acts">Actions</span></div>
                                 <div class="fq-row act">
@@ -216,7 +216,32 @@
                                     <div class="in"><i class="ic l" data-i="quote"></i><em data-txt="Write something...|Write something...|Hi Joko, yes it is. Are you free for a call this week?|Write something..." data-delay="0|0|1100|0">Write something...</em><span class="send fq-send"><i class="ic" data-i="send"></i></span></div>
                                 </div>
                             </div>
-                            <div class="fq-toast fq-toast2 fx-a up on6" style="--d:1s"><i class="ic" data-i="check"></i><span><b>VIP is now active</b><small>+200 shortlists added to your company quota</small></span></div>
+                            <div class="fq-adim fx-a on6 off7" style="--d:.2s"></div>
+                            <div class="fq-act fx-a pop on6 off7" style="--d:.35s">
+                                <span class="ax fq-aclose"><i class="ic" data-i="x"></i></span>
+                                <div class="ahero">
+                                    <div class="abadge"><span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><span class="vipb">VIP</span><span class="chk"><i class="ic" data-i="check"></i></span></div>
+                                    <b class="t">You are now a VIP Member!</b>
+                                    <span class="d">Your membership will expire on <b>28 Dec 2026</b>.</span>
+                                </div>
+                                <div class="asec">
+                                    <b class="h fx-a up on6" style="--d:1.05s">Unlocked Limits</b>
+                                    <div class="lim fx-a on6" style="--d:1.15s">
+                                        <div class="fx-a grow on6" style="--d:1.2s"><span>Shortlist Quota*</span><b>+<span data-vals="0|0|0|0|0|0|200|200" data-delay="0|0|0|0|0|0|1400|0">0</span> shortlists</b></div>
+                                        <div class="fx-a grow on6" style="--d:1.45s"><span>Shortlist Limit / day</span><b>200 / day</b></div>
+                                        <div class="fx-a grow on6" style="--d:1.7s"><span>Auto-Invite Candidates</span><b>Priority</b></div>
+                                    </div>
+                                    <b class="h fx-a up on6" style="--d:1.9s">Unlocked Benefits</b>
+                                    <div class="ben">
+                                        <span class="fx-a up on6" style="--d:2s"><i class="ic" data-i="edit"></i><u>Mandatory Application Info</u></span>
+                                        <span class="fx-a up on6" style="--d:2.07s"><i class="ic" data-i="vcard"></i><u>Highlighted Job Card</u></span>
+                                        <span class="fx-a up on6" style="--d:2.14s"><i class="ic" data-i="file"></i><u>Mandatory Resume Upload</u></span>
+                                        <span class="fx-a up on6" style="--d:2.21s"><i class="ic" data-i="coin"></i><u>Hidden Job Salary</u></span>
+                                        <span class="fx-a up on6" style="--d:2.28s"><i class="ic" data-i="filter"></i><u>Premium Filters</u></span>
+                                    </div>
+                                    <span class="foot fx-a on6" style="--d:2.5s">* Shortlist expiry follows your package expiration.</span>
+                                </div>
+                            </div>
                             <div class="fq-toast fx-a up on3 off4" style="--d:1.5s"><i class="ic" data-i="check"></i><span><b>Joko Santoso moved to Connected</b><small>1 shortlist used · 0 left this month</small></span></div>
 
                             <div class="fq-mc fq-mc2 fx-a up on4 off5">
@@ -279,7 +304,8 @@
                         <li><button type="button" data-go=".fq-budi" data-hold="5600" data-focus="700,311,500;660,230,500" data-pan="1400" data-cap="Joko moves to Connected, and the quota drops to zero.">Connected</button></li>
                         <li><button type="button" data-go=".fq-vip" data-hold="4400" data-focus="700,311,500" data-cap="When they open the next new candidate, the wall slides up inside the chat, with the plan that fits on top.">At zero</button></li>
                         <li><button type="button" data-go=".fq-pkg.month" data-hold="4600" data-focus="330,70,500;640,70,500" data-pan="2000" data-cap="Checkout opens after they pick a plan, with its packages to choose from.">Checkout</button></li>
-                        <li><button type="button" data-hold="4200" data-focus="660,230,500;420,311,500" data-pan="2000" data-cap="Back to the table with 200 more shortlists, ready to reply to Budi.">Upgraded</button></li>
+                        <li><button type="button" data-go=".fq-aclose" data-hold="5600" data-focus="270,84,660" data-cap="Once they pay, a modal confirms VIP is active and what it unlocked, including the 200 shortlists.">VIP active</button></li>
+                        <li><button type="button" data-hold="3600" data-focus="660,230,500" data-cap="Back to the table with 200 more shortlists, ready to reply to Budi.">Upgraded</button></li>
                     </ol>
                 </div>
                 <p class="proto-cap" aria-live="polite"></p>
@@ -637,6 +663,6 @@
         window.addEventListener('load', all); all();
     })();
     </script>
-    <script src="script.js?v=20261129sub"></script>
+    <script src="script.js?v=20261129vip"></script>
 </body>
 </html>

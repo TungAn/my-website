@@ -842,6 +842,9 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
         ring: '<circle cx="12" cy="12" r="7"/>',
         sq: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
         expand: '<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
+        edit: '<path d="M5 4h9l4 4v12H5z"/><path d="M9 16l1-3 6-6 2 2-6 6z"/>',
+        vcard: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',
+        coin: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5.2 1.4 5.2 4.1 0 1.1-1.1 2-2.6 2-1.2 0-2.2-.5-2.7-1.3M12 6.5V8M12 16v1.5"/>',
         send: '<path d="M4 12l16-8-6 16-2.6-6.4z"/><path d="M11.4 13.6L20 4"/>',
         lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
     };
