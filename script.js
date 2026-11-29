@@ -841,6 +841,8 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
         tri: '<path d="M16 5v14L5 12z"/>',
         ring: '<circle cx="12" cy="12" r="7"/>',
         sq: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+        expand: '<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>',
+        send: '<path d="M4 12l16-8-6 16-2.6-6.4z"/><path d="M11.4 13.6L20 4"/>',
         lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
     };
     var ARROW = '<svg class="cur-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v16.4l3.9-3.8 2.6 6.2 2.7-1.2-2.6-6h5.5z" fill="#000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>' +
@@ -890,7 +892,18 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
             var r = el.getBoundingClientRect(), c = cv.getBoundingClientRect(), k = c.width / W;
             return [(r.left + r.width / 2 - c.left) / k, (r.top + r.height / 2 - c.top) / k];
         }
-        function target(i) { var s = chips[i] && chips[i].dataset.go; return s ? cv.querySelector(s) : null; }
+        // A step can ask for more than one tap, e.g. data-go=".close|.next": the pointer does them in order
+        var sub = 0;
+        function gos(i) { var s = chips[i] && chips[i].dataset.go; return s ? s.split('|') : []; }
+        function target(i) { var g = gos(i)[i === n ? sub : 0]; return g ? cv.querySelector(g) : null; }
+        function setSub(k) {
+            sub = k; cv.dataset.sub = k;
+            cv.querySelectorAll('.is-target').forEach(function (el) { el.classList.remove('is-target'); });
+            var tg = target(n);
+            if (tg) tg.classList.add('is-target');
+            var f = focus(n);
+            if (gos(n).length > 1 && f[k]) camera(f[k]);
+        }
         function point(t) {
             var p = where(t);
             cur.classList.remove('is-hand');
@@ -955,6 +968,7 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
             camera(f[0]);
             if (f[1]) later(function () { camera(f[1]); }, +chips[i].dataset.pan || 1500);
             sync(prev);
+            sub = 0; cv.dataset.sub = 0;
             cur.classList.remove('is-hand');
             cv.querySelectorAll('.is-target').forEach(function (el) { el.classList.remove('is-target'); });
             var tg = target(i);
@@ -970,11 +984,20 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
                 later(function () { playing = false; setPlay(); }, hold);
                 return;
             }
-            var t = target(i);
-            if (!t) { later(function () { go(i + 1); }, hold); return; }
-            later(function () { point(t); }, Math.max(0, hold - 1100));
-            later(function () { press(t); }, hold - 150);
-            later(function () { go(i + 1); }, hold + 280);
+            var list = gos(i);
+            if (!list.length) { later(function () { go(i + 1); }, hold); return; }
+            tapFrom(sub, Math.max(0, hold - 1100 - (list.length - 1 - sub) * 1500));
+        }
+        function tapFrom(k, at) {
+            var i = n, last = gos(i).length - 1;
+            later(function () { var t = target(i); if (t) point(t); }, at);
+            later(function () { var t = target(i); if (t) press(t); }, at + 950);
+            if (k < last) {
+                later(function () { setSub(k + 1); }, at + 1150);
+                tapFrom(k + 1, at + 1500);
+            } else {
+                later(function () { go(i + 1); }, at + 1230);
+            }
         }
         function start() { playing = true; run(); setPlay(); }
         function stop() { playing = false; clear(); chips[n].classList.remove('is-run'); setPlay(); }
@@ -991,7 +1014,11 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
             if (t.contains(e.target)) {
                 clear(); point(t); press(t);
                 var i = n;
-                later(function () { go(i + 1); }, 300);
+                if (sub < gos(i).length - 1) {
+                    later(function () { setSub(sub + 1); if (playing) tapFrom(sub, 500); }, 250);
+                } else {
+                    later(function () { go(i + 1); }, 300);
+                }
             } else {
                 point(t);
             }
@@ -1022,3 +1049,4 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
         go(0);
     });
 })();
+

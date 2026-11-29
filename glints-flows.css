@@ -152,7 +152,8 @@
 .fq-quota .ic { color: #1a6fe0; }
 .fq-quota .ic:first-child { width: 19px; height: 19px; }
 .fq-quota b { color: #1a6fe0; }
-.fq[data-s="3"] .fq-quota { animation: fqGlow 1.4s ease 0.6s; }
+.fq[data-s="6"] .fq-quota { animation: fqGlow 1.4s ease 0.6s; }
+.fq[data-s="3"] .fq-quota { animation: fqGlow 1.4s ease 1.7s; }
 @keyframes fqGlow { 30% { box-shadow: 0 0 0 4px rgba(26, 111, 224, 0.25); } }
 .fq-row { display: grid; grid-template-columns: 60px 90px 155px 80px 225px 226px 134px 1fr; align-items: center; border-top: 1px solid #eee; font-size: 12px; color: #555; }
 .fq-row > span { padding: 0 6px; }
@@ -238,7 +239,7 @@
 .fq-pkg .st { color: #e53935; }
 .fq-pkg > .ic { position: absolute; right: 12px; top: 18px; }
 .fq-pkg .radio { position: absolute; right: 13px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border: 1.5px solid #9a9a9a; border-radius: 50%; }
-.fq-pkg.is-press, .fq[data-s="3"] .fq-pkg.month { border-color: #1a6fe0; }
+.fq-pkg.is-press, .fq[data-s="6"] .fq-pkg.month { border-color: #1a6fe0; }
 .fq-more { text-align: center; color: #1a6fe0; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; }
 
 /* ===================== Employer Workspace (employer, Indonesia) ===================== */
@@ -483,7 +484,6 @@
 .fq-ben .yes .ic { color: #555; margin: 0; }
 .fq-row .ic.l { width: 23px; height: 23px; }
 .fw-note.fx-b { transition: opacity 0.3s ease, max-height 0.45s ease, margin 0.45s ease, padding 0.45s ease; }
-.at-2 .fw-note.off2 { margin-top: 0; padding-top: 0; padding-bottom: 0; }
 .fv-job.fx-b { transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.55s ease; }
 .fv-acts em { font-style: normal; }
 .fv-typing { max-height: 0; opacity: 0; margin-top: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; }
@@ -655,3 +655,145 @@
 
 /* Avatars are always round (beats the image reset above) */
 .case-study .fx-canvas img.av-img, .case-study .fx-canvas .av-init { border-radius: 50%; object-fit: cover; }
+.at-4 .fw-note.off4 { margin-top: 0; padding-top: 0; padding-bottom: 0; }
+/* The initial avatar centres its letter wherever it sits (header rules style every child span as a column) */
+.fx-canvas span.av-init, .fq-me > span.av-init, .fw-me > span.av-init, .fq-about .lead > span.av-init { display: grid; place-items: center; flex: none; line-height: 1; padding: 0; text-align: center; }
+
+/* Quota tracker: tap the quota pill to see where the quota comes from */
+.fq-quota { transition: box-shadow 0.2s ease, background 0.2s ease; }
+.fq-quota:hover, .fq[data-s="1"] .fq-quota { background: #dcebfc; box-shadow: 0 0 0 2px rgba(26, 111, 224, 0.25); }
+.fq-trk {
+    position: absolute; right: 45px; top: 306px; z-index: 40; display: flex; flex-direction: column; gap: 10px;
+    width: 470px; max-height: 372px; padding: 16px 16px 14px; overflow-y: auto; overscroll-behavior: contain;
+    border-radius: 8px; background: #fff; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+    opacity: 0; transform: translateY(-6px) scale(0.98); transform-origin: 85% 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fq[data-s="1"]:not([data-sub="1"]) .fq-trk { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.15s; }
+.fq-trk .th { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.fq-trk .th .x { display: grid; place-items: center; width: 24px; height: 24px; margin: -4px -4px 0 0; border-radius: 4px; cursor: pointer; }
+.fq-trk .th .x:hover { background: #f0f1f3; }
+.fq-trk .td { font-size: 11.5px; line-height: 1.45; color: #666; }
+.fq-trk .td b { color: #2b2b2b; }
+.fq-trk .tt { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 8px; background: #f5f6f8; }
+.fq-trk .t0 { display: flex; justify-content: space-between; padding: 2px 4px; font-size: 12.5px; }
+.fq-trk .row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; background: #fff; border: 1px solid #eef0f2; }
+.fq-trk .row .nm { flex: 1; display: grid; grid-template-columns: auto 1fr; column-gap: 7px; row-gap: 3px; align-items: center; font-size: 12px; }
+.fq-trk .row .nm small { grid-column: 1 / -1; font-size: 11px; color: #666; }
+.fq-trk .tag { display: grid; place-items: center; height: 15px; padding: 0 4px; border-radius: 2px; font-size: 8px; font-weight: 700; letter-spacing: 0.04em; }
+.fq-trk .tag.vip { background: linear-gradient(#ffc12b 0 30%, #3d3d3d 30%); color: #ffc12b; align-items: end; }
+.fq-trk .tag.free { background: #b9b9b9; color: #fff; }
+.fq-trk .bar { width: 110px; height: 6px; border-radius: 3px; background: #e3e5e8; overflow: hidden; }
+.fq-trk .bar i { display: block; height: 100%; border-radius: 3px; background: #0c9b6e; transition: width 0.6s ease; }
+.fq-trk .free-bar { width: 6.7%; }
+.fq[data-s="2"] .fq-trk .free-bar, .fq[data-s="3"] .fq-trk .free-bar, .fq[data-s="4"] .fq-trk .free-bar { width: 0%; }
+.fq-trk .n { min-width: 74px; text-align: right; font-size: 12px; color: #666; }
+.fq-trk .n b { color: #2b2b2b; }
+.fq-trk .vip-row, .fq-trk .o-sub { display: none; }
+.fq[data-s="4"] .fq-trk .vip-row, .fq[data-s="4"] .fq-trk .o-sub { display: flex; }
+.fq[data-s="4"] .fq-trk .o-vip { display: none; }
+.fq-trk .tm { display: flex; align-items: center; gap: 10px; margin-top: 2px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #777; }
+.fq-trk .tm::before, .fq-trk .tm::after { content: ''; flex: 1; height: 1px; background: #e3e3e3; }
+.fq-trk .fq-opt { margin: 2px 0 0; padding: 12px 12px 10px; cursor: pointer; }
+.fq-trk .fq-opt.rec { margin-top: 8px; }
+.fq-trk .fq-opt.sub.rec { border: 1.5px solid #1a6fe0; }
+.fq-trk .fq-opt.sub.rec .tag { background: #1a6fe0; }
+.fq-trk .fq-opt .tx b { font-size: 12.5px; }
+.fq-trk .fq-opt .tx > span b { font-size: 12.5px; }
+.fq-trk .fq-opt .spk[data-i], .fq-trk .fq-opt svg.spk { width: 26px; height: 26px; }
+.fq-trk .addon { width: 26px; height: 26px; color: #1a6fe0; }
+.fq-trk { gap: 8px; padding: 14px 16px 12px; }
+.fq-trk .tt { gap: 7px; padding: 9px; }
+.fq-trk .row { padding: 9px 12px; }
+/* The tracker opens toward the table, so the row actions stay in view */
+.fq-trk { right: auto; left: 409px; top: 306px; transform-origin: 100% 0; }
+
+/* Seven-step flows: step 6 */
+.at-6 .on6 { opacity: 1; pointer-events: auto; transform: none; transition-delay: var(--d, 0s); }
+.at-6 .grow.on6 { max-height: var(--mh, 300px); }
+.at-6 .off6 { opacity: 0; pointer-events: none; transition-delay: var(--dx, 0s); }
+.at-6 .grow.off6 { max-height: 0; }
+.fx-canvas.at-6 .on5 { transition-delay: 0s !important; }
+
+/* Quota flow: reply in chat, then the candidate moves on */
+.fq-row .av .ph { width: 38px; height: 38px; border-radius: 50%; background: #e9e9e9; }
+.fq-jrow { --mh: 110px; }
+.fq-chat {
+    position: absolute; top: 60px; right: 0; bottom: 0; z-index: 25; display: flex; flex-direction: column; width: 380px;
+    background: #fff; box-shadow: -10px 0 30px rgba(0, 0, 0, 0.16);
+}
+.fq-chat .ch { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #eee; }
+.fq-chat .ch img { width: 34px; height: 34px; }
+.fq-chat .ch > span { flex: 1; display: flex; flex-direction: column; font-size: 13.5px; }
+.fq-chat .ch small { font-size: 11.5px; color: #777; }
+.fq-chat .cb2 { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 16px; background: #f8f9fb; font-size: 12.5px; }
+.fq-chat .day { align-self: center; margin-bottom: 10px; font-size: 11.5px; color: #777; }
+.fq-chat .msg { display: flex; align-items: flex-end; gap: 8px; }
+.fq-chat .msg img { width: 26px; height: 26px; }
+.fq-chat .bub { max-width: 270px; padding: 9px 12px 6px; border-radius: 8px; background: #fff; line-height: 1.45; color: #2b2b2b; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+.fq-chat .bub small { display: block; text-align: right; font-size: 10px; color: #999; }
+.fq-chat .me { align-self: flex-end; padding-top: 12px; --mh: 120px; }
+.fq-chat .me .bub { background: #1a6fe0; color: #fff; }
+.fq-chat .me .bub small { color: rgba(255, 255, 255, 0.75); }
+.fq-chat .cf { display: flex; gap: 8px; padding: 12px 16px 16px; }
+.fq-chat .cf .in { flex: 1; display: flex; align-items: center; height: 38px; padding: 0 12px; border: 1px solid #d5d5d5; border-radius: 6px; color: #999; font-size: 12.5px; white-space: nowrap; overflow: hidden; }
+.fq[data-s="2"] .fq-chat .cf .in { color: #2b2b2b; border-color: #1a6fe0; }
+.fq-chat .send { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 6px; background: #1a6fe0; color: #fff; }
+.fq-toast {
+    position: absolute; left: 420px; bottom: 26px; z-index: 30; display: flex; align-items: center; gap: 12px; width: 360px;
+    padding: 12px 16px; border-radius: 8px; background: #2b2b2b; color: #fff; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+.fq-toast > .ic { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: #0c9b6e; stroke-width: 3; }
+.fq-toast span { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.fq-toast small { font-size: 11.5px; color: rgba(255, 255, 255, 0.7); }
+.fx-canvas.at-3 .fq-mc.off3 { transition-delay: var(--dx, 0s) !important; }
+.fq-chat .cb2 { justify-content: flex-start; }
+
+/* Quota flow mini chat: docked on the right like the shipped widget, styled like the Workspace chat */
+.fq-mc {
+    position: absolute; left: 740px; top: 137px; bottom: 0; z-index: 25; display: flex; flex-direction: column; width: 438px;
+    border-radius: 10px 10px 0 0; background: #f8f9fb; box-shadow: 0 -2px 30px rgba(0, 0, 0, 0.18); overflow: hidden;
+}
+.fq-mc .mh { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 16px; background: #fff; border-bottom: 1px solid #eee; }
+.fq-mc .who { display: flex; flex-direction: column; padding-right: 12px; border-right: 1px solid #ddd; }
+.fq-mc .who b { font-size: 14px; color: #1a6fe0; }
+.fq-mc .who small { font-size: 11.5px; color: #666; }
+.fq-mc .mh > .ic { width: 18px; height: 18px; color: #555; }
+.fq-mc .mb { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 14px 16px; font-size: 12.5px; color: #555; }
+.fq-mc .day { margin-bottom: 12px; color: #666; }
+.fq-mc .msg { display: flex; align-items: flex-end; gap: 11px; align-self: stretch; }
+.fq-mc .msg img { width: 30px; height: 30px; }
+.fq-mc .bub { max-width: 300px; padding: 12px 15px 8px; border-radius: 8px; background: #fff; font-size: 13px; line-height: 1.5; color: #2b2b2b; }
+.fq-mc .bub small { display: block; text-align: right; font-size: 10px; letter-spacing: 0.06em; color: #999; }
+.fq-mc .me { align-self: flex-end; padding-top: 12px; --mh: 140px; }
+.fq-mc .me .bub { background: #1a6fe0; color: #fff; }
+.fq-mc .me .bub small { color: rgba(255, 255, 255, 0.75); }
+.fq-mc .mc-sys { padding-top: 16px; text-align: center; --mh: 40px; }
+.fq-mc .mf { display: flex; flex-direction: column; gap: 12px; padding: 0 16px 15px; }
+.fq-mc .mf .btns { display: flex; gap: 8px; }
+.fq-mc .mf .btns > span { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid #9a9a9a; border-radius: 3px; background: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.03em; }
+.fq-mc .mf .in { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 6px 0 12px; border-radius: 6px; background: #fff; color: #9a9a9a; font-size: 12.5px; white-space: nowrap; overflow: hidden; }
+.fq-mc .mf .in > .ic:first-child { flex: none; width: 27px; padding-right: 8px; border-right: 1px solid #e4e4e4; color: #555; }
+.fq-mc .mf .in em { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.fq-mc .mf .in > .ic:last-child { margin: 0 6px 0 auto; color: #555; }
+.fq[data-s="2"] .fq-mc .mf .in { color: #2b2b2b; box-shadow: inset 0 0 0 1px #1a6fe0; }
+.fq-mc .send { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 5px; background: #1a6fe0; color: #fff; }
+.fq-mc .send .ic { width: 16px; height: 16px; }
+/* The wall slides up inside the chat */
+.fq-mc .shade { position: absolute; left: 0; right: 0; top: 60px; bottom: 0; z-index: 1; background: rgba(70, 70, 70, 0.45); }
+.fq-mc .wall {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 16px 16px 18px; border-radius: 14px 14px 0 0;
+    background: linear-gradient(180deg, #fff8e6, #fff 38%); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(105%); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.at-4 .fq-mc2 .wall { transform: none; transition-delay: 0.9s; }
+.fq-mc .wall .hd b { display: block; margin-bottom: 3px; font-size: 14px; }
+.fq-mc .wall .hd span { font-size: 12.5px; color: #666; line-height: 1.45; }
+.fq-mc .wall .fq-opt { margin: 12px 0 0; }
+.fq-mc .wall .fq-opt.rec { margin-top: 16px; }
+.fq-mc .me .bub { display: block; }
+
+/* The quota tracker is a modal: centred, with a backdrop, closed before anything else */
+.fq-tdim { position: absolute; inset: 0; z-index: 39; background: rgba(30, 30, 30, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.fq[data-s="1"]:not([data-sub="1"]) .fq-tdim { opacity: 1; pointer-events: auto; }
+.fq-trk { left: 365px; top: 150px; transform: translateY(10px) scale(0.97); transform-origin: 50% 50%; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
