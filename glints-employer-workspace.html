@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="styles.css?v=20261128anim">
     <link rel="stylesheet" href="case-study.css?v=toc1">
     <link rel="stylesheet" href="glints-case-study.css?v=20261129proto">
-    <link rel="stylesheet" href="glints-flows.css?v=35">
+    <link rel="stylesheet" href="glints-flows.css?v=36">
     <link rel="stylesheet" href="glints-workspace.css?v=16">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
@@ -157,9 +157,9 @@
                                 </div>
                                 <div class="fw-card">
                                     <div class="fw-srch"><span class="in"><i class="ic" data-i="search"></i>Search candidate name</span><span class="fb"><i class="ic" data-i="quest"></i>Screening Questions</span><span class="fb"><i class="ic" data-i="sliders"></i>Filter</span><span class="fb"><i class="ic" data-i="sort"></i>Sort By: <span style="font-weight:400">Relevancy</span></span></div>
-                                    <div class="fw-tabs2"><span class="t on">Chat Initiated<small>3</small></span><span class="t">Connected<small>28</small></span><span class="t">Skill Test<small>5</small></span><span class="t">Interviewing<small>3</small></span><span class="t">Offered<small>1</small></span><span class="t">Hired<small>1</small></span><span class="t">Not Suitable<small>45</small></span></div>
+                                    <div class="fw-tabs2"><span class="t on">Chat Initiated<small data-vals="3|3|3|3|3|2" data-delay="0|0|0|0|0|900">3</small></span><span class="t">Connected<small data-vals="28|28|28|28|28|29" data-delay="0|0|0|0|0|900">28</small></span><span class="t">Skill Test<small>5</small></span><span class="t">Interviewing<small>3</small></span><span class="t">Offered<small>1</small></span><span class="t">Hired<small>1</small></span><span class="t">Not Suitable<small>45</small></span></div>
                                     <div class="fw-row h"><span><i class="cb"></i></span><span></span><span>Info</span><span></span><span>Experience</span><span>Education</span><span class="acts">Actions</span></div>
-                                    <div class="fw-row">
+                                    <div class="fw-row fw-brow fx-b grow off5" style="--dx:.6s">
                                         <span><i class="cb"></i></span>
                                         <span class="av fw-budi who"><img class="av-img" src="assets/glints-fx-budiL.jpg?v=2" alt=""><em class="sal">Rp 6M</em></span>
                                         <span class="who"><b>Budi Susanto</b>28 yo · Male<br>6 thn 6 bln exp.<br>Jakarta Pusat, DKI Jakarta<br>Willing to relocate</span>
@@ -198,10 +198,10 @@
                                 </div>
                             </div>
 
-                            <div class="fw-dim fx-a on1"></div>
-                            <span class="fw-arr fx-a on1" style="left:26px;--d:.3s"><i class="ic" data-i="chev-l"></i></span>
-                            <span class="fw-arr fx-a on1" style="right:26px;--d:.3s"><i class="ic" data-i="chev-r"></i></span>
-                            <div class="fw-modal fx-a up on1" style="--d:.1s">
+                            <div class="fw-dim fx-a on1 off5"></div>
+                            <span class="fw-arr fx-a on1 off5" style="left:26px;--d:.3s"><i class="ic" data-i="chev-l"></i></span>
+                            <span class="fw-arr fx-a on1 off5" style="right:26px;--d:.3s"><i class="ic" data-i="chev-r"></i></span>
+                            <div class="fw-modal fx-a up on1 off5" style="--d:.1s">
                                 <div class="fw-prof">
                                     <div class="fw-phead">
                                         <span class="pic"><img class="av-img" src="assets/glints-fx-budiL.jpg?v=2" alt=""><em>RP 2M</em></span>
@@ -261,7 +261,7 @@
                                         <i class="ic l" data-i="dbl"></i><b>Chat</b>
                                         <span class="fw-ib"><i class="ic" data-i="wa"></i><span class="chk fx-a pop on3" style="--d:.6s"><i class="ic" data-i="check"></i></span></span>
                                         <span class="fw-ib"><i class="ic" data-i="doc"></i><span class="chk fx-a pop on3" style="--d:.4s"><i class="ic" data-i="check"></i></span></span>
-                                        <i class="ic" data-i="x"></i>
+                                        <i class="ic fw-close" data-i="x"></i>
                                     </div>
                                     <div class="fw-cbody">
                                         <span class="day">Today</span>
@@ -280,6 +280,7 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="fq-toast fw-toast fx-a up on5" style="--d:.5s"><i class="ic" data-i="check"></i><span><b>Budi Susanto moved to Connected</b><small>Contact details and CV unlocked</small></span></div>
                         </div>
                     </div>
                 </div>
@@ -287,10 +288,11 @@
                     <button type="button" class="fx-play" aria-label="Play"></button>
                     <ol class="fx-steps" aria-label="Steps">
                         <li><button type="button" data-go=".fw-budi" data-hold="3400" data-focus="225,170,500" data-cap="Employers start where they already screen: the candidate table.">Table</button></li>
-                        <li><button type="button" data-go=".t-res" data-hold="3200" data-focus="75,0,500" data-cap="The profile and chat open side by side.">Profile</button></li>
+                        <li><button type="button" data-go=".t-res" data-hold="4300" data-focus="75,0,500" data-cap="The profile and chat open side by side.">Profile</button></li>
                         <li><button type="button" data-go=".fw-accept" data-hold="4800" data-focus="75,150,500;640,40,500" data-pan="2000" data-cap="The resume is one tab away. The CV waits in chat, ready to accept.">Resume</button></li>
                         <li><button type="button" data-go=".t-prof" data-hold="4400" data-focus="640,40,500;75,150,500" data-pan="1800" data-cap="One step connects them. The CV unlocks in the same view.">Connected</button></li>
-                        <li><button type="button" data-hold="4000" data-focus="75,150,500" data-cap="Contact details unlock too, without leaving the profile.">Contact</button></li>
+                        <li><button type="button" data-go=".fw-close" data-hold="4800" data-focus="75,150,500;640,0,500" data-pan="2800" data-cap="Contact details unlock too, without leaving the profile.">Contact</button></li>
+                        <li><button type="button" data-hold="4200" data-focus="240,170,500;330,311,500" data-pan="2000" data-cap="Back on the table, Budi has moved to Connected.">Moved</button></li>
                     </ol>
                 </div>
                 <p class="proto-cap" aria-live="polite"></p>

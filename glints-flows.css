@@ -797,3 +797,7 @@
 .fq-tdim { position: absolute; inset: 0; z-index: 39; background: rgba(30, 30, 30, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
 .fq[data-s="1"]:not([data-sub="1"]) .fq-tdim { opacity: 1; pointer-events: auto; }
 .fq-trk { left: 365px; top: 150px; transform: translateY(10px) scale(0.97); transform-origin: 50% 50%; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); }
+
+/* Closing feedback: Workspace candidate moves on, Quota upgrade lands */
+.fw-brow { --mh: 116px; }
+.fq-toast.fw-toast { left: 532px; bottom: 24px; }
