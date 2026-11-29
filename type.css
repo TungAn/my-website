@@ -1,0 +1,169 @@
+/* ===== Type system: Manrope for headlines, DM Sans for text =====
+   Loaded after every other stylesheet. Headlines are Medium with tight, em-based tracking,
+   so the tightness scales with size. No italics anywhere.
+   Figures that mock up Glints screens (.fx-canvas, .ws-fig, .hero-data, .hero-move, .hm-card)
+   keep Inter on purpose: they stand in for the product's own UI. */
+
+:root {
+    --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-text: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+    font-family: var(--font-text);
+    font-optical-sizing: auto;
+}
+
+/* Buttons and inputs don't inherit by default */
+button, input, select, textarea { font-family: inherit; }
+
+/* ----- Headlines ----- */
+h2,
+.case-study-hero h1,
+.case-study-content h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+}
+
+/* Home hero */
+#intro h2 {
+    font-size: clamp(2.5rem, 1.55rem + 3.9vw, 4.25rem);   /* 40px -> 68px */
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+}
+
+#intro .intro-text {
+    letter-spacing: 0;
+}
+
+/* Section headings on the home page */
+main > section:not(#intro) > h2 {
+    font-size: clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem);  /* 30px -> 44px */
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+/* Closing statement */
+footer h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2rem, 1.3rem + 2.9vw, 3.5rem);        /* 32px -> 56px */
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+/* Case study title and section headings */
+.case-study-hero h1 {
+    font-size: clamp(2.375rem, 1.6rem + 3.2vw, 3.75rem);  /* 38px -> 60px */
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+}
+
+.case-study-content h2,
+.case-study .case-study-section h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem);  /* 28px -> 38px */
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+}
+
+/* ----- Titles: display face Semibold, lighter tracking ----- */
+header h1,
+.name-link h1,
+.project h3,
+.project-details h3,
+.company h3,
+.current-role h3,
+.expertise-content h3,
+.case-study-content h3,
+.case-study-section h3,
+.result-item h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.name-link h1,
+header h1 {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.project h3 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.expertise-content h3 {
+    font-size: 1.375rem;
+    line-height: 1.3;
+}
+
+.current-role .company-details .role-item h4,
+.case-study .decision h4,
+.case-study .model h4,
+.option h4,
+.barrier h4,
+.key-points h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* ----- Labels: small, uppercase, widely tracked ----- */
+.hero-subheading {
+    font-size: 0.75rem !important;
+    line-height: 1.5 !important;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    opacity: 1;
+    margin-bottom: 1.25rem;
+}
+
+.meta-item h3 {
+    font-family: var(--font-text);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+}
+
+.project .year,
+.case-study-hero .read-time,
+.case-study .case-study-hero .read-time {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.case-study-hero .read-time,
+.case-study .case-study-hero .read-time {
+    margin-top: 1.5rem;
+}
+
+.option .tag,
+.case-study .model .tag,
+.sys-col > h4 {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+}
+
+/* ----- Navigation ----- */
+header nav a {
+    font-weight: 400;
+    font-size: 0.9375rem;
+}
+
+.nav-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* ----- Quotes: upright, set in the display face ----- */
+.quote p,
+.case-study .case-study-section .quote p {
+    font-style: normal;
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
