@@ -2681,12 +2681,11 @@ main > section:not(#intro) > h2 + * {
 /* Figure animations hold on their first frame until the figure scrolls into view (script.js) */
 .anim-wait, .anim-wait *, .anim-wait *::before, .anim-wait *::after { animation-play-state: paused !important; }
 
-/* ===== How I Work: numbered rows, the numerals themselves are glass =====
+/* ===== How I Work: numbered rows (no dividers), the numerals themselves are glass =====
    Each numeral has a translucent fill that fades downward, no outline. On hover an orange light fills the part
    of the numeral nearest the pointer and glows outward (script.js sets --mx / --my). */
 #expertise .expertise-grid {
     display: block;
-    border-top: 1px solid rgba(var(--primary-rgb), 0.1);
 }
 
 #expertise .expertise-item {
@@ -2694,8 +2693,11 @@ main > section:not(#intro) > h2 + * {
     grid-template-columns: 5.5rem 1fr;
     gap: 1.5rem;
     align-items: start;
-    padding: 2rem 0;
-    border-bottom: 1px solid rgba(var(--primary-rgb), 0.1);
+    padding: 1.5rem 0;
+}
+
+#expertise .expertise-item:first-child {
+    padding-top: 0;
 }
 
 #expertise .expertise-content h3 {
@@ -2751,7 +2753,7 @@ main > section:not(#intro) > h2 + * {
     #expertise .expertise-item {
         grid-template-columns: 3.25rem 1fr;
         gap: 1rem;
-        padding: 1.75rem 0;
+        padding: 1.25rem 0;
     }
     .ex-num { font-size: 2.25rem; }
     #expertise .expertise-content h3 { margin-top: 0; }
