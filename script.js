@@ -775,3 +775,230 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
     }
     requestAnimationFrame(tick);
 })();
+
+
+/* Final flows: coded walk-throughs that play step by step, with a pointer doing the clicks */
+(function () {
+    var flows = document.querySelectorAll('[data-flow]');
+    if (!flows.length) return;
+    var P = {
+        chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/>',
+        x: '<path d="M6 6l12 12M18 6L6 18"/>',
+        dots: '<circle cx="12" cy="5" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.7" fill="currentColor" stroke="none"/>',
+        search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+        filter: '<path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/>',
+        sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+        quest: '<rect x="4" y="4" width="16" height="13" rx="1.5"/><path d="M9.5 20l2.5-3 2.5 3"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1v.4M12 14.3h.01"/>',
+        info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/>',
+        unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.8"/>',
+        sort: '<path d="M8 4v16M8 4L4.5 7.5M8 4l3.5 3.5M16 20V4M16 20l-3.5-3.5M16 20l3.5-3.5"/>',
+        caret: '<path d="M7 10l5 5 5-5z" fill="currentColor" stroke="none"/>',
+        'chev-d': '<path d="M6 9l6 6 6-6"/>',
+        'chev-r': '<path d="M9 6l6 6-6 6"/>',
+        'chev-l': '<path d="M15 6l-6 6 6 6"/>',
+        dbl: '<path d="M12 6l-6 6 6 6M19 6l-6 6 6 6"/>',
+        globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+        wa: '<circle cx="12" cy="12" r="10" fill="#25d366" stroke="none"/><path d="M8.7 7.4c.3-.4.8-.4 1 0l.9 2c.1.3 0 .6-.2.8l-.6.6c.5 1.2 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l2 .9c.4.2.4.7 0 1-.7.8-1.7 1.2-2.7.9-2.4-.8-4.4-2.8-5.2-5.2-.3-1 .1-2 .5-3.1z" fill="#fff" stroke="none"/>',
+        doc: '<rect x="5" y="3" width="13" height="18" rx="2" fill="#1a6fe0" stroke="none"/><path d="M8.5 8h6M8.5 11.5h6M8.5 15h3.5" stroke="#fff"/><circle cx="17.5" cy="17.5" r="3" fill="#fff" stroke="none"/><circle cx="17.5" cy="17.5" r="1.8" fill="#1a6fe0" stroke="none"/>',
+        file: '<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 12h7M9 15.5h7M9 19h4"/>',
+        bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z" fill="currentColor"/>',
+        export: '<path d="M6 3h8l4 4v14H6z"/><path d="M12 9.5v7M9 13.5l3 3 3-3"/>',
+        check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+        spark: '<path d="M10 3l1.6 4.9L16.5 9.5l-4.9 1.6L10 16l-1.6-4.9L3.5 9.5l4.9-1.6z"/><path d="M18 13l.8 2.2 2.2.8-2.2.8L18 19l-.8-2.2-2.2-.8 2.2-.8z"/>',
+        spark2: '<path d="M10 2l2 6.2 6.2 2-6.2 2L10 18.4l-2-6.2-6.2-2 6.2-2z"/><path d="M18.5 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>',
+        bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+        plus: '<path d="M12 5v14M5 12h14"/>',
+        collapse: '<path d="M4 6h12M4 12h9M4 18h12M20 9l-3 3 3 3"/>',
+        brief: '<rect x="3.5" y="7" width="17" height="12" rx="1.5"/><path d="M9 7V5h6v2M3.5 12h17"/>',
+        card: '<rect x="4" y="3" width="16" height="18" rx="2" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r="3" fill="#fff" stroke="none"/><path d="M7 17.5c1-2.3 3-3.3 5-3.3s4 1 5 3.3" stroke="#fff"/>',
+        bars: '<path d="M4 20v-8M9.5 20V5M15 20v-6M20.5 20V9"/>',
+        star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+        shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" fill="currentColor" stroke="none"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2"/>',
+        person: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+        pin: '<path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+        eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+        mail: '<rect x="3" y="5" width="18" height="14" rx="1.5" fill="#1a6fe0" stroke="none"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5" stroke="#fff"/>',
+        copy: '<rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M5 16V5.5A1.5 1.5 0 0 1 6.5 4H16"/>',
+        ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+        quote: '<rect x="3.5" y="4.5" width="17" height="13" rx="1.5"/><path d="M9 21l3-3.5M9.5 9v3M13 9v3"/>',
+        clip: '<path d="M8 12.5l5.5-5.5a3 3 0 0 1 4.3 4.3l-7 7a5 5 0 0 1-7-7L10 5"/>',
+        talk: '<path d="M3.5 4.5h12v8h-6l-3.5 3v-3H3.5z"/><path d="M15.5 9h5v8H18v2.5L15 17h-4.5v-1.5"/>',
+        back: '<path d="M20 12H5M11 6l-6 6 6 6"/>',
+        share: '<circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.8l6.6-4M8.7 13.2l6.6 4"/>',
+        bookmark: '<path d="M7 3.5h10v17l-5-4-5 4z"/>',
+        building: '<path d="M3.5 20.5h17M6 20.5V5h8v15.5M14 9h4v11.5M9 8.5h2M9 12h2M9 15.5h2"/>',
+        clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+        cal: '<rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>',
+        phone: '<path d="M6.5 3.5l3 .5 1.3 3.7-2 1.5a11 11 0 0 0 6 6l1.5-2 3.7 1.3.5 3a2 2 0 0 1-2 2C10.3 19.5 4.5 13.7 4.5 5.5a2 2 0 0 1 2-2z"/>',
+        xcircle: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+        idcard: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13.5h4"/>',
+        pdf: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v4h5"/><path d="M9 17c2-1 4-4 3.5-6.5-.3-1.3-1.5-.8-1.2.6.4 2 2.5 4.5 4.7 4.9 1.2.2 1.4-1 .2-1.2-2.2-.4-5.4 1-7.2 2.2z" stroke-width="1.2"/>',
+        gift: '<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18v3H3zM12 9v11M12 9c-1-3-4.5-3.5-4.5-1.5S10 9 12 9c1-3 4.5-3.5 4.5-1.5S14 9 12 9z"/>',
+        disc: '<circle cx="12" cy="12" r="10" fill="#ff7a1a"/><path d="M9 15l6-6" stroke="#fff" stroke-width="1.8"/><circle cx="9.3" cy="9.3" r="1.2" fill="#fff"/><circle cx="14.7" cy="14.7" r="1.2" fill="#fff"/>',
+        wifi: '<path d="M12 20L1.5 8.5a15 15 0 0 1 21 0z"/>',
+        signal: '<path d="M21 3v18H3z"/>',
+        batt: '<rect x="8" y="3" width="8" height="18" rx="1"/>',
+        tri: '<path d="M16 5v14L5 12z"/>',
+        ring: '<circle cx="12" cy="12" r="7"/>',
+        sq: '<rect x="6" y="6" width="12" height="12" rx="1"/>'
+    };
+    var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l15 9.5-6.6 1.4L15.5 21l-3 1.4-4-8.3L3 18z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    var ICON_PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>';
+    var ICON_PAUSE = '<svg viewBox="0 0 16 16"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>';
+    var ICON_AGAIN = '<svg viewBox="0 0 16 16"><path d="M8 2.5a5.5 5.5 0 1 1-5.2 3.7l1.6.6A3.8 3.8 0 1 0 8 4.2V6L4.8 3.4 8 .8z"/></svg>';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var small = window.matchMedia('(max-width: 767px)');
+
+    flows.forEach(function (box) {
+        var stage = box.querySelector('.fx-stage');
+        var cv = box.querySelector('.fx-canvas');
+        var chips = [].slice.call(box.querySelectorAll('.fx-steps button'));
+        var cap = box.querySelector('.proto-cap');
+        var play = box.querySelector('.fx-play');
+        var W = cv.offsetWidth, H = cv.offsetHeight;
+        var n = -1, playing = false, wasPlaying = false, started = false, timers = [];
+
+        cv.querySelectorAll('i[data-i]').forEach(function (el) {
+            el.outerHTML = '<svg class="' + el.className + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[el.dataset.i] || '') + '</svg>';
+        });
+        var cur = document.createElement('span');
+        cur.className = 'fx-cursor';
+        cur.innerHTML = ARROW;
+        cv.appendChild(cur);
+        var vals = [].slice.call(cv.querySelectorAll('[data-vals]'));
+        var txts = [].slice.call(cv.querySelectorAll('[data-txt]'));
+
+        function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+        function clear() { timers.forEach(clearTimeout); timers = []; }
+        function pick(list, i) { var a = list.split('|'); return a[Math.min(i, a.length - 1)]; }
+        function focus(i) {
+            var f = chips[i].dataset.focus;
+            return f ? f.split(';').map(function (s) { return s.split(',').map(Number); }) : [];
+        }
+        function camera(f) {
+            var sw = stage.clientWidth, sh = stage.clientHeight, k = sw / W, x = 0, y = 0;
+            if (small.matches && f) {
+                k = sw / f[2];
+                x = Math.max(0, Math.min(f[0], W - f[2]));
+                y = Math.max(0, Math.min(f[1], H - sh / k));
+            }
+            cv.style.transform = 'scale(' + k + ') translate(' + (-x) + 'px,' + (-y) + 'px)';
+        }
+        function where(el) {
+            var r = el.getBoundingClientRect(), c = cv.getBoundingClientRect(), k = c.width / W;
+            return [(r.left + r.width / 2 - c.left) / k, (r.top + r.height / 2 - c.top) / k];
+        }
+        function target(i) { var s = chips[i] && chips[i].dataset.go; return s ? cv.querySelector(s) : null; }
+        function point(t) {
+            var p = where(t);
+            cur.style.left = p[0] + 'px'; cur.style.top = p[1] + 'px';
+            cur.classList.add('is-on');
+        }
+        function press(t) {
+            cur.classList.remove('is-click'); void cur.offsetWidth; cur.classList.add('is-click');
+            t.classList.remove('is-press'); void t.offsetWidth; t.classList.add('is-press');
+            setTimeout(function () { t.classList.remove('is-press'); }, 450);
+        }
+        function tween(el, from, to, delay) {
+            setTimeout(function () {
+                var t0 = performance.now(), d = Math.min(1200, 350 + Math.abs(to - from) * 4), mine = n;
+                (function f(t) {
+                    if (n !== mine) return;
+                    var p = Math.min(1, (t - t0) / d);
+                    el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+                    if (p < 1) requestAnimationFrame(f);
+                })(t0);
+            }, delay);
+        }
+        function sync(prev) {
+            var fwd = prev >= 0 && n === prev + 1 && !reduce;
+            vals.forEach(function (el) {
+                var to = +pick(el.dataset.vals, n), from = +el.textContent;
+                if (!fwd || from === to) el.textContent = to;
+                else tween(el, from, to, +pick(el.dataset.delay || '0', n));
+            });
+            txts.forEach(function (el) {
+                var t = pick(el.dataset.txt, n);
+                if (el.textContent === t) return;
+                var swap = function () {
+                    el.textContent = t;
+                    if (fwd) { el.classList.remove('fx-swap'); void el.offsetWidth; el.classList.add('fx-swap'); }
+                };
+                var d = +pick(el.dataset.delay || '0', n);
+                if (fwd && d) later(swap, d); else swap();
+            });
+        }
+        function setPlay() {
+            var end = n === chips.length - 1 && !playing;
+            play.innerHTML = end ? ICON_AGAIN : playing ? ICON_PAUSE : ICON_PLAY;
+            play.setAttribute('aria-label', end ? 'Play again' : playing ? 'Pause' : 'Play');
+            box.classList.toggle('is-paused', !playing);
+        }
+        function go(i) {
+            clear();
+            var prev = n;
+            n = i;
+            cv.dataset.s = i;
+            for (var k = 0; k < chips.length; k++) cv.classList.toggle('at-' + k, k <= i);
+            chips.forEach(function (b, k) {
+                b.classList.toggle('is-on', k === i);
+                b.classList.toggle('is-done', k < i);
+                b.classList.remove('is-run');
+                if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+            });
+            if (cap) cap.textContent = chips[i].dataset.cap || '';
+            var f = focus(i);
+            camera(f[0]);
+            if (f[1]) later(function () { camera(f[1]); }, +chips[i].dataset.pan || 1500);
+            sync(prev);
+            if (!target(i)) cur.classList.remove('is-on');
+            if (playing) run();
+            setPlay();
+        }
+        function run() {
+            var i = n, b = chips[i], hold = +b.dataset.hold || 3200;
+            b.style.setProperty('--hold', hold + 'ms');
+            void b.offsetWidth; b.classList.add('is-run');
+            if (i === chips.length - 1) {
+                later(function () { playing = false; setPlay(); }, hold);
+                return;
+            }
+            var t = target(i);
+            if (!t) { later(function () { go(i + 1); }, hold); return; }
+            later(function () { point(t); }, Math.max(0, hold - 1100));
+            later(function () { press(t); }, hold - 150);
+            later(function () { go(i + 1); }, hold + 280);
+        }
+        function start() { playing = true; run(); setPlay(); }
+        function stop() { playing = false; clear(); chips[n].classList.remove('is-run'); setPlay(); }
+
+        play.addEventListener('click', function () {
+            if (playing) { stop(); return; }
+            if (n === chips.length - 1) { go(0); }
+            start();
+        });
+        chips.forEach(function (b, k) { b.addEventListener('click', function () { go(k); }); });
+        cv.addEventListener('click', function (e) {
+            var t = target(n);
+            if (!t) return;
+            if (t.contains(e.target)) {
+                clear(); point(t); press(t);
+                var i = n;
+                later(function () { go(i + 1); }, 300);
+            } else {
+                point(t);
+            }
+        });
+        new ResizeObserver(function () { if (n >= 0) camera(focus(n)[0]); }).observe(stage);
+        if (small.addEventListener) small.addEventListener('change', function () { camera(focus(n)[0]); });
+        new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (e.isIntersecting) {
+                    if (!started) { started = true; if (!reduce) start(); }
+                    else if (wasPlaying) { wasPlaying = false; start(); }
+                } else if (playing) { wasPlaying = true; stop(); }
+            });
+        }, { threshold: 0.5 }).observe(stage);
+        go(0);
+    });
+})();
