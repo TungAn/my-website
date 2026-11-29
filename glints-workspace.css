@@ -82,7 +82,18 @@
 .ws-steps li:nth-child(3) svg { animation-delay: 3s; }
 .ws-steps li:nth-child(4) svg { animation-delay: 4.5s; }
 .ws-steps li:nth-child(5) svg { animation-delay: 6s; }
-@keyframes wsStep { 0%, 2% { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0); transform: none; } 6%, 18% { box-shadow: 0 0 0 1.5px var(--highlight-color); transform: translateY(-3px); } 22%, 100% { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0); transform: none; } }
+@keyframes wsStep { 0%, 2% { transform: none; } 6%, 18% { transform: translateY(-3px); } 22%, 100% { transform: none; } }
+/* The orange ring is the tile rect's own stroke, not a box-shadow on the <svg>: WebKit (every iPhone browser)
+   clips a box-shadow on a rounded SVG, so the ring came out cut at the sides. */
+.ws-steps svg, .ws-path .stage svg { overflow: visible; }
+.ws-steps svg > rect:first-child,
+.ws-path .stage svg > rect:first-child { stroke: var(--highlight-color); stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-opacity: 0; }
+.ws-steps svg > rect:first-child { animation: wsRing 7.5s ease-in-out infinite; }
+.ws-steps li:nth-child(2) svg > rect:first-child { animation-delay: 1.5s; }
+.ws-steps li:nth-child(3) svg > rect:first-child { animation-delay: 3s; }
+.ws-steps li:nth-child(4) svg > rect:first-child { animation-delay: 4.5s; }
+.ws-steps li:nth-child(5) svg > rect:first-child { animation-delay: 6s; }
+@keyframes wsRing { 0%, 2% { stroke-opacity: 0; } 6%, 18% { stroke-opacity: 1; } 22%, 100% { stroke-opacity: 0; } }
 .case-study .ws-steps li b { animation: wsTitle 7.5s ease-in-out infinite; }
 @keyframes wsTitle { 0%, 2% { color: var(--primary-color); } 6%, 18% { color: var(--highlight-color); } 22%, 100% { color: var(--primary-color); } }
 .case-study .ws-steps li:nth-child(2) b { animation-delay: 1.5s; }
@@ -130,7 +141,7 @@
 .ws-path { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 3.2rem !important; }
 .ws-path .stage { text-align: center; }
 .ws-path .stage svg { border-radius: 7.5% / 10.9%; }
-.ws-path .stage.now svg { box-shadow: 0 0 0 1.5px var(--highlight-color); }
+.ws-path .stage.now svg > rect:first-child { stroke-opacity: 1; }
 .case-study .ws-path .when { display: block; height: 1rem; line-height: 1rem; margin-bottom: 0.7rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; color: rgba(var(--primary-rgb), 0.55); }
 .case-study .ws-path .now .when { color: var(--highlight-color); }
 .case-study .ws-path .stage.now .ws-label { color: var(--primary-color); }
