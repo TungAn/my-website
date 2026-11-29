@@ -840,9 +840,11 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
         batt: '<rect x="8" y="3" width="8" height="18" rx="1"/>',
         tri: '<path d="M16 5v14L5 12z"/>',
         ring: '<circle cx="12" cy="12" r="7"/>',
-        sq: '<rect x="6" y="6" width="12" height="12" rx="1"/>'
+        sq: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+        lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
     };
-    var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l15 9.5-6.6 1.4L15.5 21l-3 1.4-4-8.3L3 18z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    var ARROW = '<svg class="cur-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v16.4l3.9-3.8 2.6 6.2 2.7-1.2-2.6-6h5.5z" fill="#000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>' +
+        '<svg class="cur-hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 2.6c-.9 0-1.6.7-1.6 1.6v8.3l-1.2-1.3c-.7-.7-1.8-.7-2.5 0-.6.6-.6 1.5-.1 2.2l3.7 5.2c1 1.4 2.7 2.3 4.4 2.3h3c2.7 0 4.8-2.1 4.8-4.8v-5c0-.9-.7-1.6-1.6-1.6-.4 0-.8.2-1.1.4v-.2c0-.9-.7-1.6-1.6-1.6-.5 0-.9.2-1.2.5-.2-.7-.9-1.2-1.6-1.2-.3 0-.6.1-.8.2V4.2c0-.9-.7-1.6-1.6-1.6z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/><path d="M12.8 10.4v4.2M15.6 11v3.6M18.3 12.2v2.4" stroke="#000" stroke-width="1.1" stroke-linecap="round"/></svg>';
     var ICON_PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>';
     var ICON_PAUSE = '<svg viewBox="0 0 16 16"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>';
     var ICON_AGAIN = '<svg viewBox="0 0 16 16"><path d="M8 2.5a5.5 5.5 0 1 1-5.2 3.7l1.6.6A3.8 3.8 0 1 0 8 4.2V6L4.8 3.4 8 .8z"/></svg>';
@@ -891,8 +893,10 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
         function target(i) { var s = chips[i] && chips[i].dataset.go; return s ? cv.querySelector(s) : null; }
         function point(t) {
             var p = where(t);
+            cur.classList.remove('is-hand');
             cur.style.left = p[0] + 'px'; cur.style.top = p[1] + 'px';
             cur.classList.add('is-on');
+            later(function () { cur.classList.add('is-hand'); }, 720);
         }
         function press(t) {
             cur.classList.remove('is-click'); void cur.offsetWidth; cur.classList.add('is-click');
@@ -951,7 +955,10 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
             camera(f[0]);
             if (f[1]) later(function () { camera(f[1]); }, +chips[i].dataset.pan || 1500);
             sync(prev);
-            if (!target(i)) cur.classList.remove('is-on');
+            cur.classList.remove('is-hand');
+            cv.querySelectorAll('.is-target').forEach(function (el) { el.classList.remove('is-target'); });
+            var tg = target(i);
+            if (tg) tg.classList.add('is-target'); else cur.classList.remove('is-on');
             if (playing) run();
             setPlay();
         }

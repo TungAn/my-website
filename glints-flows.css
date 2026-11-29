@@ -596,3 +596,62 @@
 .fv-jd b.sub { margin-top: 10px; }
 /* Jumping ahead: anything from an earlier step shows at once instead of waiting for its entrance delay */
 .fx-canvas.at-1 .on0, .fx-canvas.at-2 .on1, .fx-canvas.at-3 .on2, .fx-canvas.at-4 .on3, .fx-canvas.at-5 .on4 { transition-delay: 0s !important; }
+/* Workspace CV card: the Accept / Decline row closes fully, so the file name sits centred in the card */
+.fw-cv .act.fx-b { transition: opacity 0.25s ease, max-height 0.45s ease, padding 0.45s ease; }
+.at-2 .fw-cv .act.off2 { padding-top: 0; }
+
+/* Recruiter avatar: an initial, since the design's photo is too low-res */
+.av-init { display: grid; place-items: center; background: #f6d7c3; color: #9a4a1c; font-weight: 600; }
+.fq-me .av-init, .fw-me .av-init { width: 32px; height: 32px; font-size: 14px; }
+.fw-me .av-init { width: 28px; height: 28px; font-size: 13px; }
+.fq-about .lead .av-init { flex: none; width: 44px; height: 44px; border: 2px solid #ffc12b; font-size: 18px; }
+
+/* Workspace CV card keeps its fade, so it arrives after the system line */
+.fw-cv.fx-a { transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.45s ease; }
+.at-3 .fw-cv .act.off3 { padding-top: 0; }
+
+/* Workspace tabs: Profile Summary and Resume switch inside the same view */
+.fw-ptabs span { transition: color 0.25s ease; }
+.fw-ptabs span::after { content: ''; position: absolute; left: -15px; right: -15px; bottom: -1px; height: 3px; background: #1a6fe0; border-radius: 2px; transform: scaleX(0); transition: transform 0.3s ease; }
+.fw-ptabs .t-prof, .fw[data-s="2"] .fw-ptabs .t-res, .fw[data-s="3"] .fw-ptabs .t-res { color: #1a6fe0; }
+.fw-ptabs .t-prof::after, .fw[data-s="2"] .fw-ptabs .t-res::after, .fw[data-s="3"] .fw-ptabs .t-res::after { transform: scaleX(1); }
+.fw[data-s="2"] .fw-ptabs .t-prof, .fw[data-s="3"] .fw-ptabs .t-prof { color: #555; }
+.fw[data-s="2"] .fw-ptabs .t-prof::after, .fw[data-s="3"] .fw-ptabs .t-prof::after { transform: scaleX(0); }
+.fw-panes { position: relative; flex: 1; }
+.fw-panes > .fw-pbody, .fw-panes > .fw-rbody { position: absolute; inset: 0; transition: opacity 0.35s ease; }
+.fw-rbody { opacity: 0; pointer-events: none; padding: 18px 19px; background: #f6f7f9; overflow: hidden; }
+.fw[data-s="2"] .fw-pbody, .fw[data-s="3"] .fw-pbody { opacity: 0; pointer-events: none; }
+.fw[data-s="2"] .fw-rbody, .fw[data-s="3"] .fw-rbody { opacity: 1; pointer-events: auto; }
+.fw-cvdoc { position: relative; height: 100%; }
+.fw-cvdoc .pg { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 26px 30px; border-radius: 4px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); font-size: 12px; color: #555; line-height: 1.45; transition: filter 0.6s ease 0.4s; }
+.fw-cvdoc .pg .nm { font-size: 20px; color: #2b2b2b; }
+.fw-cvdoc .pg .role { margin-bottom: 6px; color: #777; }
+.fw-cvdoc .pg .h { margin-top: 12px; padding-bottom: 4px; border-bottom: 1px solid #e6e6e6; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #1a6fe0; }
+.fw-cvdoc .pg .r { display: flex; justify-content: space-between; margin-top: 4px; }
+.fw-cvdoc .pg .r b { color: #2b2b2b; }
+.fw-cvdoc .lock { position: absolute; left: 50%; top: 42%; display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 6px; background: #fff; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14); font-size: 13px; color: #2b2b2b; white-space: nowrap; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s ease; }
+.fw-cvdoc .lock .ic { color: #1a6fe0; }
+.fw[data-s="2"] .fw-cvdoc .pg { filter: blur(5px); transition-delay: 0s; }
+.fw[data-s="2"] .fw-cvdoc .lock { opacity: 1; transition-delay: 0.3s; }
+.fw-ptabs .t-res.is-press, .fw-ptabs .t-prof.is-press { animation: none; }
+@media (max-width: 767px) { .fx-steps button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+@media (max-width: 767px) {
+    .fx-steps button { height: 22px; font-size: 0; color: transparent; }
+    .fx-steps button::before { margin: 9px 0 0; }
+}
+
+/* Pointer: Mac-style arrow while moving, pointing hand once it is over the button */
+.fx-cursor { width: 28px; height: 28px; margin: -3px 0 0 -6px; }
+.fx-cursor svg { position: absolute; top: 0; width: 28px; height: 28px; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); transition: opacity 0.12s ease; }
+.fx-cursor .cur-arrow { left: 0; }
+.fx-cursor .cur-hand { left: -5px; opacity: 0; }
+.fx-cursor.is-hand .cur-arrow { opacity: 0; }
+.fx-cursor.is-hand .cur-hand { opacity: 1; }
+.fx-cursor::after { left: 6px; top: 3px; }
+.fx-cursor.is-click svg { animation: fxCurPress 0.3s ease; }
+@keyframes fxCurPress { 50% { transform: scale(0.88); } }
+/* A real visitor hovering the next button gets the hand too */
+.fx-canvas .is-target { cursor: pointer; }
+
+/* Avatars are always round (beats the image reset above) */
+.case-study .fx-canvas img.av-img, .case-study .fx-canvas .av-init { border-radius: 50%; object-fit: cover; }
