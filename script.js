@@ -780,7 +780,7 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
 /* Final flows: coded walk-throughs that play step by step, with a pointer doing the clicks */
 (function () {
     var flows = document.querySelectorAll('[data-flow]');
-    if (!flows.length) return;
+    if (!flows.length && !document.querySelector('[data-ft]')) return;
     var P = {
         chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/>',
         x: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -1050,6 +1050,78 @@ document.addEventListener('DOMContentLoaded', initHeaderAutoHide);
             });
         }, { threshold: 0.5 }).observe(stage);
         go(0);
+    });
+
+    // Paywall touchpoints: independent tabs, each a short loop where the pointer hits the trigger and the paywall
+    // appears; a plan switch shows the free or VIP version. Nothing advances on its own.
+    document.querySelectorAll('[data-ft]').forEach(function (box) {
+        var stage = box.querySelector('.fx-stage');
+        var cv = box.querySelector('.fx-canvas');
+        var tabs = [].slice.call(box.querySelectorAll('.ft-tabs [data-go]'));
+        var plans = [].slice.call(box.querySelectorAll('.ft-plan [data-plan]'));
+        var cap = box.querySelector('.proto-cap');
+        var W = 1200, H = 686, scene = 0, plan = 'free', timers = [], started = false;
+        var PLAN_CAP = { free: ' Free employers see VIP first, then a subscription.', vip: ' VIP employers see a subscription first, then an add-on.' };
+
+        cv.querySelectorAll('i[data-i]').forEach(function (el) {
+            el.outerHTML = '<svg class="' + el.className + '" viewBox="0 0 24 24" aria-hidden="true">' + (P[el.dataset.i] || '') + '</svg>';
+        });
+        var cur = document.createElement('span');
+        cur.className = 'fx-cursor';
+        cur.innerHTML = ARROW;
+        cv.appendChild(cur);
+
+        function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+        function camera() {
+            var f = (tabs[scene].dataset.focus || '').split(',').map(Number);
+            var sw = stage.clientWidth, sh = stage.clientHeight, k = sw / W, x = 0, y = 0;
+            if (small.matches && f.length === 3) {
+                k = sw / f[2];
+                x = Math.max(0, Math.min(f[0], W - f[2]));
+                y = Math.max(0, Math.min(f[1], H - sh / k));
+            }
+            cv.style.transform = 'scale(' + k + ') translate(' + (-x) + 'px,' + (-y) + 'px)';
+        }
+        function where(el) {
+            var r = el.getBoundingClientRect(), c = cv.getBoundingClientRect(), k = c.width / W;
+            return [(r.left + r.width / 2 - c.left) / k, (r.top + r.height / 2 - c.top) / k];
+        }
+        function setUI() {
+            var tab = tabs[scene], noplan = tab.hasAttribute('data-noplan');
+            cv.dataset.scene = scene;
+            cv.dataset.plan = plan;
+            box.classList.toggle('is-noplan', noplan);
+            tabs.forEach(function (b, i) { b.classList.toggle('is-on', i === scene); b.setAttribute('aria-selected', i === scene ? 'true' : 'false'); });
+            plans.forEach(function (b) { var on = b.dataset.plan === plan; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+            if (cap) cap.textContent = tab.dataset.cap + (noplan ? '' : PLAN_CAP[plan]);
+            camera();
+        }
+        function play() {
+            timers.forEach(clearTimeout); timers = [];
+            cv.classList.remove('is-open');
+            setUI();
+            var t = cv.querySelector(tabs[scene].dataset.go);
+            if (reduce || !t) { cv.classList.add('is-open'); cur.classList.remove('is-on'); return; }
+            cur.classList.remove('is-on', 'is-hand', 'is-click');
+            cur.style.transition = 'none'; cur.style.left = '70%'; cur.style.top = '105%';
+            void cur.offsetWidth; cur.style.transition = '';
+            later(function () { var p = where(t); cur.style.left = p[0] + 'px'; cur.style.top = p[1] + 'px'; cur.classList.add('is-on'); }, 250);
+            later(function () { cur.classList.add('is-hand'); }, 950);
+            later(function () {
+                cur.classList.remove('is-click'); void cur.offsetWidth; cur.classList.add('is-click');
+                t.classList.remove('is-press'); void t.offsetWidth; t.classList.add('is-press');
+            }, 1250);
+            later(function () { cv.classList.add('is-open'); }, 1450);
+            later(function () { cur.classList.remove('is-on'); }, 2800);
+        }
+        tabs.forEach(function (b, i) { b.addEventListener('click', function () { scene = i; play(); }); });
+        plans.forEach(function (b) { b.addEventListener('click', function () { plan = b.dataset.plan; play(); }); });
+        new ResizeObserver(camera).observe(stage);
+        if (small.addEventListener) small.addEventListener('change', camera);
+        setUI();
+        new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; play(); } });
+        }, { threshold: 0.5 }).observe(stage);
     });
 })();
 

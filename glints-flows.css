@@ -876,3 +876,211 @@
 .fq-act .ben { gap: 14px 14px; }
 .fq-act .foot { margin-top: 22px; }
 .fq-act { top: 88px; }
+
+/* ===== Where employers meet the paywall (ft): table, profile, chat, plans page, add-on =====
+   Built from the Monthly Quota Limit designs in Figma. Reuses the quota flow's top bar, table, chat and options. */
+.ft .fq-row:not(.fq-head) { height: 110px; }
+
+/* 1. Table: the paywall opens over the list, above the contact the employer tried to reach */
+.ft-pop {
+    position: absolute; left: 52px; bottom: 82px; z-index: 20; width: 480px; padding: 16px;
+    border-radius: 8px; background: linear-gradient(180deg, #fffbec, #fff 50%);
+    box-shadow: 0 8px 20px rgba(71, 71, 71, 0.2), 0 3px 6px -3px rgba(71, 71, 71, 0.08);
+    opacity: 0; transform: translateY(8px) scale(0.98); transform-origin: 60% 100%;
+    transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ft[data-scene="0"].is-open .ft-pop { opacity: 1; transform: none; }
+.ft-pop .hd b, .ft-prof .nudge .hd b { display: block; font-size: 14px; color: #2d2d2d; }
+.ft-pop .hd span, .ft-prof .nudge .hd span { font-size: 13px; line-height: 1.5; color: #666; }
+.ft-pop .fq-opt { margin: 12px 0 0; padding: 14px 12px 12px 16px; }
+.ft-pop .fq-opt.rec { margin-top: 20px; border-color: #ffa600; }
+.ft .fq-opt .tag { background: #f48620; }
+
+/* 2. Profile: the paywall sits at the top, before contact details and the resume */
+.ft-prof {
+    position: absolute; left: 110px; top: 40px; bottom: 0; z-index: 31; display: flex; flex-direction: column; width: 980px;
+    border-radius: 8px 8px 0 0; background: #fff; box-shadow: 0 -2px 30px rgba(0, 0, 0, 0.18); overflow: hidden;
+}
+.ft-prof .ph { display: flex; gap: 20px; padding: 16px 20px; }
+.ft-prof .pav { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ft-prof .pav img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.ft-prof .pav i { position: absolute; left: 72px; top: 72px; width: 20px; height: 20px; border-radius: 50%; background: #009c75; border: 2px solid #fff; }
+.ft-prof .sal { padding: 2px 8px; border-radius: 20px; background: #f48620; color: #fff; font-size: 11px; letter-spacing: 1.5px; }
+.ft-prof .pme { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; letter-spacing: 0.25px; color: #666; }
+.ft-prof .pme > span { display: flex; align-items: center; gap: 8px; }
+.ft-prof .pme .ic { width: 18px; height: 18px; color: #666; }
+.ft-prof .pn { gap: 12px !important; }
+.ft-prof .pn b { font-size: 18px; line-height: 1.4; letter-spacing: 0; color: #1a73e8; }
+.ft-prof .px { width: 24px; height: 24px; margin-top: 4px; color: #666; }
+.ft-prof .ptabs { display: flex; gap: 8px; height: 56px; box-shadow: inset 0 -1px rgba(212, 213, 216, 0.5); }
+.ft-prof .ptabs span { position: relative; flex: 1; display: grid; place-items: center; font-size: 14px; color: #666; }
+.ft-prof .ptabs .on, .ft-prof .ptabs .lg { font-size: 16px; }
+.ft-prof .ptabs .on { color: #1a73e8; }
+.ft-prof .ptabs .on::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 0; height: 3px; border-radius: 4px 4px 0 0; background: #1a73e8; }
+.ft-prof .pbody { flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 20px; background: #f7f9fa; overflow: hidden; }
+.ft-prof .nudge { flex: none; padding: 16px; border: 1px solid #d4d5d8; border-radius: 8px; background: linear-gradient(180deg, #fffbec, #fff 50%); }
+.ft-prof .nudge .hd span { display: block; margin-top: 4px; }
+.ft-prof .nudge .opts { display: flex; gap: 12px; margin-top: 24px; }
+.ft-prof .nudge .fq-opt { flex: 1; margin: 0; padding: 16px 12px 12px 16px; background: #fff; }
+.ft-prof .nudge .fq-opt.rec { border-color: #ffa600; }
+.ft-prof .card { flex: none; padding: 20px 24px; border-radius: 8px; background: #fff; }
+.ft-prof .card b { font-size: 16px; color: #2d2d2d; }
+.ft-prof .card p { margin: 20px 0 0; font-size: 14px; line-height: 1.5; color: #666; }
+.ft-prof .pfoot { flex: none; display: flex; align-items: center; gap: 10px; height: 68px; padding: 16px 20px; background: #fff; box-shadow: inset 0 1px rgba(0, 0, 0, 0.15); }
+.ft-prof .pfoot .b { position: relative; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 4px; font-size: 14px; font-weight: 600; letter-spacing: 0.75px; }
+.ft-prof .pfoot .b .ic { width: 20px; height: 20px; }
+.ft-prof .pfoot .off { background: #f3f3f3; color: #ddd; }
+.ft-prof .pfoot .off small { font-size: 13px; font-weight: 400; letter-spacing: 0.25px; }
+.ft-prof .pfoot .ol { padding: 0 8px; border: 1px solid #b3b3b3; background: #fff; color: #626262; }
+.ft-prof .pfoot .pri { background: #1a73e8; color: #fff; }
+.ft-prof .pfoot .pri u { position: absolute; top: -9px; right: -8px; padding: 0 6px; border: 2px solid #fff; border-radius: 20px; background: #ec272b; font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 0.2px; }
+
+/* 3. Chat: the chat opens, then the paywall slides up inside it */
+.ft-mc { opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ft[data-scene="2"].is-open .ft-mc { opacity: 1; transform: none; }
+.ft-mc .shade { opacity: 0; transition: opacity 0.3s ease 0.4s; }
+.ft[data-scene="2"].is-open .ft-mc .shade { opacity: 1; }
+.ft[data-scene="2"].is-open .ft-mc .wall { transform: none; transition-delay: 0.55s; }
+
+/* 4. Plans page: Add-on Quota next to VIP and the other products */
+.ft-feat { display: none !important; }
+.ft[data-scene="3"] .ft-feat { display: flex !important; }
+.ft-feat { position: absolute; left: 0; right: 0; top: 60px; bottom: 0; z-index: 40; display: flex; justify-content: center; align-items: flex-start; gap: 20px; padding: 20px; background: #f7f9fa; }
+.ft-feat .fl, .ft-feat .box { background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px rgba(71, 71, 71, 0.05), 0 1px 3px rgba(63, 63, 68, 0.15); overflow: hidden; }
+.ft-feat .fl { width: 660px; }
+.ft-feat .ftabs { display: flex; height: 56px; box-shadow: inset 0 -1px #d4d5d8; }
+.ft-feat .ftabs span { position: relative; display: grid; place-items: center; padding: 0 16px; font-size: 14px; color: #666; }
+.ft-feat .ftabs .on { color: #1a73e8; }
+.ft-feat .ftabs .on::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 0; height: 3px; border-radius: 4px 4px 0 0; background: #1a73e8; }
+.ft-feat .fi { display: flex; align-items: center; gap: 20px; padding: 24px 20px; box-shadow: inset 0 -1px rgba(212, 213, 216, 0.5); transition: background 0.3s ease; }
+.ft-feat .fi.is-target { background: #fffbec; }
+.ft-feat .art { position: relative; flex: none; width: 56px; height: 56px; }
+.ft-feat .art img { position: absolute; display: block; }
+.ft-feat .a-vip { left: 0; top: 8.5px; }
+.ft-feat .a-boost { left: 3.5px; top: 0.9px; }
+.ft-feat .a-match { left: 0.9px; top: 0.9px; }
+.ft-feat .a-lock { left: 10px; top: 4px; }
+.ft-feat .a-cv { left: 7px; top: 1.2px; }
+.ft-feat .a-lens { left: 20.7px; top: 8.5px; }
+.ft-feat .ct { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.ft-feat .tt { display: flex; align-items: center; gap: 8px; }
+.ft-feat .tt b { font-size: 16px; line-height: 1.5; letter-spacing: 0.15px; color: #2d2d2d; }
+.ft-feat .bdg { padding: 2px 8px; border-radius: 20px; background: #f48620; color: #fff; font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 1.5px; }
+.ft-feat .d { font-size: 14px; line-height: 1.5; color: #666; }
+.ft-feat .cr { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 4px; width: 94px; font-size: 14px; font-weight: 600; letter-spacing: 0.25px; color: #2d2d2d; }
+.ft-feat .cr .ic { width: 24px; height: 24px; margin-left: 4px; color: #2d2d2d; }
+.ft-feat .fr { display: flex; flex-direction: column; gap: 20px; width: 350px; }
+.ft-feat .box { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 20px; }
+.ft-feat .bh { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.25px; color: #2d2d2d; }
+.ft-feat .big { display: flex; align-items: center; gap: 8px; }
+.ft-feat .big b { flex: 1; font-size: 20px; font-weight: 700; line-height: 1.4; color: #2d2d2d; }
+.ft-feat .btn { display: flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #b3b3b3; border-radius: 4px; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05); font-size: 14px; font-weight: 600; letter-spacing: 0.75px; color: #2d2d2d; }
+.ft-feat .box small { font-size: 13px; line-height: 1.5; letter-spacing: 0.25px; color: #666; }
+.ft-feat .links { gap: 0; padding: 0; }
+.ft-feat .links span { display: flex; align-items: center; gap: 8px; padding: 16px 20px; font-size: 14px; color: #666; box-shadow: inset 0 -1px rgba(212, 213, 216, 0.5); }
+.ft-feat .links span:last-child { box-shadow: none; }
+.ft-feat .links .ic { width: 24px; height: 24px; margin-left: auto; color: #2d2d2d; }
+.ft-feat .links em { margin-left: auto; padding: 2px 8px; border-radius: 20px; background: #fce9c8; color: #2d2d2d; font-size: 11px; font-weight: 500; letter-spacing: 1.5px; }
+.ft-feat .links em + .ic { margin-left: 0; }
+
+/* 5. Add-on Quota modal */
+.ft-add { opacity: 0; transform: scale(0.96); pointer-events: none; transition: opacity 0.3s ease 0.1s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s; }
+.ft[data-scene="3"].is-open .ft-add { opacity: 1; transform: none; }
+.ft .ft-adim { z-index: 41; }
+.ft[data-scene="3"].is-open .ft-adim { opacity: 1; }
+.ft-add { position: absolute; left: 110px; top: 88px; z-index: 42; width: 980px; border-radius: 8px; background: #fff; box-shadow: 0 26px 80px rgba(0, 0, 0, 0.2), 0 0 1px rgba(0, 0, 0, 0.2); overflow: hidden; }
+.ft-add .ah { display: flex; align-items: center; padding: 16px 20px; font-size: 16px; font-weight: 600; line-height: 2; letter-spacing: 0.15px; color: #2d2d2d; box-shadow: inset 0 -1px #eef0f3; }
+.ft-add .ah .ic { width: 24px; height: 24px; margin-left: auto; color: #666; }
+.ft-add .ab { display: flex; gap: 20px; }
+.ft-add .al { flex: 1; display: flex; flex-direction: column; padding: 20px 0 20px 20px; font-size: 14px; color: #666; }
+.ft-add .al > b { font-size: 14px; line-height: 1.5; letter-spacing: 0.25px; color: #2d2d2d; }
+.ft-add .al .sub { margin: 12px 0 20px; font-size: 13px; line-height: 1.5; letter-spacing: 0.25px; }
+.ft-add .uses { display: flex; border-radius: 8px; background: linear-gradient(0deg, #fff, #e6f4fa); overflow: hidden; }
+.ft-add .u { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; height: 160px; padding: 16px 12px; overflow: hidden; }
+.ft-add .u > b { font-size: 13px; line-height: 1.4; letter-spacing: 0.25px; text-align: center; color: #2d2d2d; }
+.ft-add .ill { position: relative; flex: none; width: 169px; height: 146px; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(63, 63, 68, 0.15); overflow: hidden; }
+.ft-add .ill > * { position: absolute; display: block; }
+.ft-add .chat .b1 { left: 22px; top: 13px; width: 110px; height: 35px; border-radius: 8px; background: #f7f9fa; }
+.ft-add .chat .b2 { left: 53px; top: 60px; width: 102px; height: 35px; border-radius: 8px; background: #e6f4fa; }
+.ft-add .chat img { left: 10px; top: 36px; }
+.ft-add .chat .l1 { left: 34px; top: 23px; width: 41px; height: 5px; background: #ddd; }
+.ft-add .chat .l4 { left: 34px; top: 32px; width: 86px; height: 5px; background: #ddd; }
+.ft-add .chat .l2 { left: 64px; top: 70px; width: 79px; height: 5px; background: #58bfff; }
+.ft-add .chat .l3 { left: 101px; top: 79px; width: 42px; height: 5px; background: #58bfff; }
+.ft-add .contact .w { left: 19.2px; top: 23.5px; }
+.ft-add .contact .m { left: 53.7px; top: 58.3px; }
+.ft-add .contact i { height: 5px; background: #f3f3f3; }
+.ft-add .contact .l1 { left: 53.7px; top: 38px; width: 60px; }
+.ft-add .contact .l2 { left: 53.7px; top: 29px; width: 42px; }
+.ft-add .contact .l3 { left: 87.7px; top: 62px; width: 60px; }
+.ft-add .contact .l4 { left: 87.7px; top: 71px; width: 49px; }
+.ft-add .resume { background: none; box-shadow: none; overflow: visible; }
+.ft-add .resume img { left: -3px; top: -2px; }
+.ft-add .how { margin-top: 40px; font-size: 14px; letter-spacing: 0.25px; color: #2d2d2d; }
+.ft-add .al ul { margin: 12px 0 0; padding: 0 0 0 21px; line-height: 1.5; }
+.ft-add .al li { margin: 0 0 4px; padding: 0; list-style: disc; }
+.ft-add .al li::before { display: none; }
+.ft-add .ar { flex: none; display: flex; flex-direction: column; gap: 12px; width: 360px; padding: 20px; background: #f7f9fa; }
+.ft-add .ar > b { font-size: 16px; line-height: 1.5; letter-spacing: 0.15px; color: #2d2d2d; }
+.ft-add .pk { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 16px; border: 1px solid transparent; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(63, 63, 68, 0.15); }
+.ft-add .pk.on { border-color: #1a73e8; }
+.ft-add .pt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 13px; letter-spacing: 0.25px; color: #2d2d2d; }
+.ft-add .pt em { padding: 2px 8px; border-radius: 20px; background: #1a73e8; color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 1.5px; }
+.ft-add .pt > span { display: flex; align-items: center; gap: 4px; line-height: 1.5; }
+.ft-add .pt b { font-weight: 600; }
+.ft-add .rd { display: grid; place-items: center; width: 20px; height: 20px; }
+.ft-add .pk small { grid-column: 1 / -1; font-size: 11px; font-weight: 500; letter-spacing: 1.5px; color: #666; }
+.ft-add .af { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #ddd; font-size: 13px; letter-spacing: 0.25px; color: #666; }
+.ft-add .af .cr { display: flex; align-items: center; gap: 4px; font-size: 14px; color: #2d2d2d; }
+.ft-add .pay { display: grid; place-items: center; height: 44px; border-radius: 4px; background: #009c75; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.75px; box-shadow: inset 0 -1px rgba(0, 0, 0, 0.2); }
+
+/* ft scenes: each tab is its own short loop (the pointer hits the trigger, the paywall appears) */
+.ft .fq-dim { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.ft-prof { opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ft[data-scene="1"].is-open .ft-pdim { opacity: 1; }
+.ft[data-scene="1"].is-open .ft-prof { opacity: 1; transform: none; }
+.ft-prof .nudge { opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease 0.45s, transform 0.45s ease 0.45s; }
+.ft[data-scene="1"].is-open .ft-prof .nudge { opacity: 1; transform: none; }
+
+/* Free or VIP: each paywall carries both option sets */
+.ft[data-plan="free"] .pv, .ft[data-plan="vip"] .pf { display: none; }
+.ft .fq-opt.sub.rec { border-color: #1a73e8; }
+.ft .fq-opt.sub.rec .tag { background: #1a73e8; }
+.ft .fq-opt.add .lk { position: relative; flex: none; width: 32px; height: 32px; }
+.ft .fq-opt.add .lk img { position: absolute; left: 5.7px; top: 2.3px; width: 25.8px; height: 27.6px; }
+.ft .fq-opt.add .tx > span b { font-size: 13.5px; color: #2d2d2d; }
+
+/* Controls: plan switch above, tabs below */
+.ft-plan { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 0.9rem; font-size: 0.8125rem; color: var(--secondary-color); transition: opacity 0.3s ease; }
+.ft-plan span { margin-right: 4px; }
+.ft-plan button, .ft-tabs button {
+    font: inherit; cursor: pointer; border: 1px solid rgba(var(--primary-rgb), 0.14); border-radius: 999px; background: transparent;
+    color: var(--secondary-color); transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.ft-plan button { padding: 0.3rem 0.85rem; white-space: nowrap; }
+.ft-plan span { white-space: nowrap; }
+.ft-plan button.is-on, .ft-tabs button.is-on { border-color: var(--highlight-color); background: var(--highlight-color); color: #fff; }
+.ft-plan button:focus-visible, .ft-tabs button:focus-visible { outline: 2px solid var(--highlight-color); outline-offset: 2px; }
+.ft-fig.is-noplan .ft-plan { opacity: 0.4; pointer-events: none; }
+.ft-tabs { display: flex; justify-content: center; gap: 6px; margin-top: 1rem; overflow-x: auto; scrollbar-width: none; }
+.ft-tabs::-webkit-scrollbar { display: none; }
+.ft-tabs button { flex: none; padding: 0.45rem 1rem; font-size: 0.875rem; white-space: nowrap; }
+.ft-tabs button:hover:not(.is-on), .ft-plan button:hover:not(.is-on) { color: var(--primary-color); border-color: rgba(var(--primary-rgb), 0.3); }
+.case-study .ft-fig p.ft-note { margin: 0.4rem 0 0; text-align: center; }
+@media (max-width: 767px) {
+    .ft-tabs { justify-content: flex-start; padding-bottom: 2px; }
+    .ft-tabs button { padding: 0.4rem 0.8rem; font-size: 0.8125rem; }
+    .ft-plan { gap: 4px; font-size: 0.75rem; }
+    .ft-plan button { padding: 0.28rem 0.65rem; }
+}
+.case-study .ft-fig { margin-bottom: var(--gap-block); }
+
+/* Plan switch: a neutral segmented control with a sliding thumb, so it doesn't read as another tab */
+.ft-plan .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: rgba(var(--primary-rgb), 0.06); box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb), 0.08); }
+.ft-plan .seg .thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+[data-theme='dark'] .ft-plan .seg .thumb { background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+.ft-plan .seg:has(.is-on[data-plan="vip"]) .thumb { transform: translateX(100%); }
+.ft-plan .seg button, .ft-plan .seg button.is-on, .ft-plan .seg button:hover:not(.is-on) { position: relative; z-index: 1; border: 0; background: none; padding: 0.32rem 0.95rem; font-weight: 500; }
+.ft-plan .seg button { color: var(--secondary-color); }
+.ft-plan .seg button.is-on { color: var(--primary-color); }
+.ft-plan .seg button:hover:not(.is-on) { color: var(--primary-color); }

@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="styles.css?v=20261129wk">
     <link rel="stylesheet" href="case-study.css?v=toc1">
     <link rel="stylesheet" href="glints-case-study.css?v=20261130crop">
-    <link rel="stylesheet" href="glints-flows.css?v=42">
+    <link rel="stylesheet" href="glints-flows.css?v=47">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="type.css?v=5">
     
@@ -485,24 +485,204 @@
             </div>
 
 
-            <div class="scrolly">
-                <div class="sc-stage">
-                    <div class="case-study-image sc-frame">
-                        <div class="sc-slides">
-                        <picture class="sc-slide"><source media="(max-width: 767px)" srcset="assets/glints-quota-slide-1-m.jpg?v=crop1"><img style="--crop-r: 1.79% / 3.23%" src="assets/glints-quota-slide-1.jpg" alt="Candidate table with the company shortlist quota at 0 left and the quota options open over the list: VIP and Subscription with their prices" loading="lazy"></picture>
-                        <picture class="sc-slide"><source media="(max-width: 767px)" srcset="assets/glints-quota-slide-2-m.jpg?v=crop1"><img style="--crop-r: 2.11% / 1.64%" src="assets/glints-quota-slide-2.jpg" alt="Candidate profile with the shortlist quota options at the top: the free quota resets next month, with VIP and Subscription" loading="lazy"></picture>
-                        <picture class="sc-slide"><source media="(max-width: 767px)" srcset="assets/glints-quota-slide-3-m.jpg?v=crop1"><img style="--crop-r: 2.14% / 1.79%" src="assets/glints-quota-slide-3.jpg" alt="Chat widget docked over the candidate table, with the shortlist quota options sliding up inside the conversation" loading="lazy"></picture>
-                        <picture class="sc-slide"><source media="(max-width: 767px)" srcset="assets/glints-quota-slide-4-m.jpg?v=crop1"><img style="--crop-r: 1.22% / 1.51%" src="assets/glints-quota-slide-4.jpg" alt="Features page with VIP, Job Boost, Candidate Matches, a new Add-on Quota and CV Finder, next to credits and the current plan" loading="lazy"></picture>
+            <figure class="proto fx ft-fig" data-ft aria-label="Where employers meet the paywall: the candidate table, a profile, the chat and the plans page, for free and VIP employers, built from the designs">
+                <div class="ft-plan" role="group" aria-label="Employer plan"><span>Paywall for</span><span class="seg"><i class="thumb" aria-hidden="true"></i><button type="button" class="is-on" data-plan="free" aria-pressed="true">Free employer</button><button type="button" data-plan="vip" aria-pressed="false">VIP employer</button></span></div>
+                <div class="proto-win">
+                    <div class="proto-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="fx-stage" style="--ar:1200 / 686;--ar-m:4 / 3">
+                        <div class="fx-canvas fq ft" data-scene="0" data-plan="free" aria-hidden="true">
+                            <div class="fq-top">
+                                <img class="fq-logo" src="assets/glints-fx-logo.png?v=1" alt="">
+                                <div class="fq-nav"><span>Dashboard</span><span class="ft-navf">Features</span><span>CV Finder</span><span>Analytics</span></div>
+                                <span class="sp"></span>
+                                <span class="fb"><i class="ic" data-i="chat"></i>Chat</span>
+                                <span class="fb pri">Post Job</span>
+                                <span class="fq-me"><span class="av-img av-init">J</span><span><b>Jennifer <i class="ic s" data-i="chev-d"></i></b><small><em>★</em> 450 · <i class="ic xs bl" data-i="unlock"></i> 0</small></span></span>
+                                <span class="fq-lang"><i class="ic" data-i="globe"></i>EN<i class="ic s" data-i="chev-d"></i></span>
+                            </div>
+                            <div class="fq-job">
+                                <span class="fq-title">Senior Frontend Developer <span class="fq-dd"><i class="ic s" data-i="caret"></i></span></span>
+                                <span class="sp"></span>
+                                <span class="fq-toggle">Active<i></i></span>
+                                <span class="fb or"><i class="ic" data-i="bolt"></i>Boost Job Now</span>
+                                <span class="fb"><i class="ic" data-i="export"></i>Export CSV<span class="sep"></span><i class="ic" data-i="dots"></i></span>
+                            </div>
+                            <div class="fq-tabs">
+                                <span class="fq-ai"><i class="ic" data-i="spark"></i>AI Matches <em>512</em></span><span class="bar"></span>
+                                <span class="t on">Chat Initiated <em>3</em></span><i class="ic s" data-i="chev-r"></i>
+                                <span class="t">Connected <em>1</em></span><i class="ic s" data-i="chev-r"></i>
+                                <span class="t">Skill Test</span><i class="ic s" data-i="chev-r"></i>
+                                <span class="t">Interviewing</span><i class="ic s" data-i="chev-r"></i>
+                                <span class="t">Offered</span><i class="ic s" data-i="chev-r"></i>
+                                <span class="t">Hired</span><i class="ic s" data-i="chev-r"></i>
+                                <span class="t">Not Suitable</span>
+                            </div>
+                            <div class="fq-search">
+                                <span class="in"><i class="ic" data-i="search"></i>Search candidate in Chat Initiated</span>
+                                <span class="fb"><i class="ic" data-i="quest"></i>Screening Questions<span class="sep"></span><i class="ic" data-i="filter"></i>Filters</span>
+                            </div>
+                            <div class="fq-card">
+                                <div class="fq-sort">
+                                    <span class="sel"><i class="ic" data-i="sort"></i><b>Sort By:</b> Latest Activity <i class="ic" data-i="caret"></i></span>
+                                    <span class="sp"></span>
+                                    <span class="fq-quota"><i class="ic" data-i="unlock"></i>Company Shortlist Quota: <b>0 left</b><i class="ic" data-i="info"></i></span>
+                                </div>
+                                <div class="fq-row fq-head"><span><i class="cb"></i></span><span></span><span>Info</span><span>Contact</span><span>Latest Position</span><span>Education</span><span>Date</span><span class="acts">Actions</span></div>
+                                <div class="fq-row">
+                                    <span><i class="cb dim"></i></span>
+                                    <span class="av"><img class="av-img" src="assets/glints-fx-siti.jpg?v=2" alt=""><em class="sal">Rp 2-5Jt</em></span>
+                                    <span><em class="inv"><i class="ic s" data-i="spark"></i>Invited</em><b>Siti Rahmawati</b>24 yo, Female<br>Kota Bandung</span>
+                                    <span><i class="ic l" data-i="wa"></i></span>
+                                    <span><b>Frontend Developer at PT Kreasi Digital</b>Previous: Web Intern</span>
+                                    <span><b>Bachelor’s in Computer Science</b>Universitas Padjadjaran<br>2017 - 2021</span>
+                                    <span>Today</span>
+                                    <span class="acts"><span class="fq-cbtn"><i class="ic" data-i="chat"></i></span><span class="fq-xb"><i class="ic" data-i="x"></i></span><span class="fq-xb"><i class="ic" data-i="dots"></i></span></span>
+                                </div>
+                                <div class="fq-row">
+                                    <span><i class="cb dim"></i></span>
+                                    <span class="av"><img class="av-img" src="assets/glints-fx-joko.jpg?v=2" alt=""><em class="sal">Rp 2-5Jt</em></span>
+                                    <span><b>Joko Santoso</b>28 yo, Male<br>Kab. Jembrana, Bali</span>
+                                    <span><i class="ic l" data-i="wa"></i></span>
+                                    <span><b>Frontend Developer at Toko Cerdas</b>Previous: QA Tester</span>
+                                    <span>-</span>
+                                    <span>9 April 2025</span>
+                                    <span class="acts"><span class="fq-cbtn"><i class="ic" data-i="chat"></i><u>1</u></span><span class="fq-xb"><i class="ic" data-i="x"></i></span><span class="fq-xb"><i class="ic" data-i="dots"></i></span></span>
+                                </div>
+                                <div class="fq-row">
+                                    <span><i class="cb dim"></i></span>
+                                    <span class="av"><img class="av-img" src="assets/glints-fx-budi.jpg?v=2" alt=""><em class="sal">Rp 2-5Jt</em></span>
+                                    <span><b class="ft-name">Budi Susanto</b>28 yo, Male<br>8 thn 5 bln exp.<br>Kab. Jembrana, Bali</span>
+                                    <span><i class="ic l ft-wa" data-i="wa"></i></span>
+                                    <span><b>UI Engineer at PT Sinar Logistik</b></span>
+                                    <span><b>Diploma in Informatics</b>Politeknik Negeri Jakarta<br>2014 - 2017</span>
+                                    <span>15 March 2025<br><em class="exp">Expiring Soon</em></span>
+                                    <span class="acts"><span class="fq-cbtn ft-cb"><i class="ic" data-i="chat"></i><u>1</u></span><span class="fq-xb"><i class="ic" data-i="x"></i></span><span class="fq-xb"><i class="ic" data-i="dots"></i></span></span>
+                                </div>
+                            </div>
+                            <div class="ft-pop">
+                                <div class="hd"><b>You’ve exceeded Shortlist Quota</b><span>Your free quota resets next month. Upgrade or buy more to keep shortlisting.</span></div>
+                                <div class="fq-opt rec pf"><em class="tag">Recommended</em><span class="vip">VIP</span><span class="tx"><b>VIP</b><span><u>+200</u> shortlists · <u>6</u> benefits</span></span><span class="pr">Rp 290.000<i class="ic s" data-i="chev-r"></i></span></div>
+<div class="fq-opt sub pf"><i class="ic spk" data-i="spark2"></i><span class="tx"><b>Subscription Plan</b><span><u>+600</u> shortlists · <u>11</u> benefits</span></span><span class="pr">Rp 800.000<i class="ic s" data-i="chev-r"></i></span></div>
+<div class="fq-opt sub rec pv"><em class="tag">Recommended</em><i class="ic spk" data-i="spark2"></i><span class="tx"><b>Subscription Plan</b><span><u>+600</u> shortlists · <u>11</u> benefits</span></span><span class="pr">Rp 800.000<i class="ic s" data-i="chev-r"></i></span></div>
+<div class="fq-opt pv add"><span class="lk"><img src="assets/glints-ft-addon-s.svg" width="26" height="28" alt=""></span><span class="tx"><b>Add-on Quota</b><span><b>+50</b> shortlists</span></span><span class="pr">Rp 150.000<i class="ic s" data-i="chev-r"></i></span></div>
+                            </div>
+                            <div class="fq-dim ft-pdim"></div>
+                            <div class="ft-prof">
+                                <div class="ph">
+                                    <span class="pav"><img src="assets/glints-fx-budi.jpg?v=2" alt=""><i></i><em class="sal">Rp 2-5Jt</em></span>
+                                    <span class="pme">
+                                        <span class="pn"><b>Budi Susanto</b><small>Active Today</small></span>
+                                        <span><i class="ic" data-i="person"></i>28 yo · Male</span>
+                                        <span><i class="ic" data-i="pin"></i>Jakarta Pusat, Indonesia · Willing to relocate and commute</span>
+                                        <span><i class="ic" data-i="brief"></i>6.5 years of experience · Diploma</span>
+                                        <span><i class="ic" data-i="eye"></i>Profile Last Updated: 5 days ago</span>
+                                    </span>
+                                    <i class="ic l px" data-i="x"></i>
+                                </div>
+                                <div class="ptabs"><span class="on">Profile Summary</span><span class="lg">Resume</span><span>Screening Questions</span><span>Applications Record</span></div>
+                                <div class="pbody">
+                                    <div class="nudge">
+                                        <div class="hd"><b>You’ve exceeded Shortlist Quota</b><span>Your free quota resets next month. Upgrade or buy more to keep shortlisting.</span></div>
+                                        <div class="opts">
+                                            <div class="fq-opt rec pf"><em class="tag">Most Popular</em><span class="vip">VIP</span><span class="tx"><b>VIP</b><span><u>+200</u> shortlists · <u>6</u> benefits</span></span><span class="pr">Rp 290.000<i class="ic s" data-i="chev-r"></i></span></div>
+<div class="fq-opt sub pf"><i class="ic spk" data-i="spark2"></i><span class="tx"><b>Subscription Plan</b><span><u>+600</u> shortlists · <u>11</u> benefits</span></span><span class="pr">Rp 800.000<i class="ic s" data-i="chev-r"></i></span></div>
+<div class="fq-opt sub rec pv"><em class="tag">Most Popular</em><i class="ic spk" data-i="spark2"></i><span class="tx"><b>Subscription Plan</b><span><u>+600</u> shortlists · <u>11</u> benefits</span></span><span class="pr">Rp 800.000<i class="ic s" data-i="chev-r"></i></span></div>
+<div class="fq-opt pv add"><span class="lk"><img src="assets/glints-ft-addon-s.svg" width="26" height="28" alt=""></span><span class="tx"><b>Add-on Quota</b><span><b>+50</b> shortlists</span></span><span class="pr">Rp 150.000<i class="ic s" data-i="chev-r"></i></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <b>About</b>
+                                        <p>Welcoming new challenges and is open to venturing into the unknown. A problem solver with experience in product/project management, branding, marketing strategy and design. I increase sales and brand awareness, and improve the user experience for the multitude of companies and clients I have worked for, with many more to come.</p>
+                                    </div>
+                                </div>
+                                <div class="pfoot">
+                                    <span class="b off"><i class="ic" data-i="x"></i>Reject</span>
+                                    <span class="b ol"><i class="ic" data-i="dots"></i></span>
+                                    <span class="sp"></span>
+                                    <span class="b off">Status: <small>Chat Initiated</small><i class="ic s" data-i="chev-d"></i></span>
+                                    <span class="b pri ft-pchat">Chat<u>1</u></span>
+                                </div>
+                            </div>
+                            <div class="fq-mc ft-mc">
+                                <div class="mh"><span class="who"><b>Budi Susanto</b><small>Active Today</small></span><span class="fw-ib off"><i class="ic" data-i="wa"></i></span><span class="fw-ib off"><i class="ic" data-i="doc"></i></span><span class="sp"></span><i class="ic" data-i="expand"></i><i class="ic" data-i="x"></i></div>
+                                <div class="mb">
+                                    <span class="day">Today</span>
+                                    <div class="msg"><img class="av-img" src="assets/glints-fx-budi.jpg?v=2" alt=""><span class="bub">Hello, I’m interested in the Senior Frontend Developer role. Could we talk more about it?<small>10:05 AM</small></span></div>
+                                </div>
+                                <div class="mf">
+                                    <div class="in"><i class="ic l" data-i="quote"></i><em>Write something...</em><i class="ic" data-i="clip"></i></div>
+                                </div>
+                                <div class="shade"></div>
+                                <div class="wall">
+                                    <div class="hd"><b>You’ve exceeded Shortlist Quota</b><span>Your free quota resets next month. Upgrade or buy more to keep shortlisting.</span></div>
+                                    <div class="fq-opt rec pf"><em class="tag">Most Popular</em><span class="vip">VIP</span><span class="tx"><b>VIP</b><span><u>+200</u> shortlists · <u>6</u> benefits</span></span><span class="pr">Rp 290.000<i class="ic s" data-i="chev-r"></i></span></div>
+<div class="fq-opt sub pf"><i class="ic spk" data-i="spark2"></i><span class="tx"><b>Subscription Plan</b><span><u>+600</u> shortlists · <u>11</u> benefits</span></span><span class="pr">Rp 800.000<i class="ic s" data-i="chev-r"></i></span></div>
+<div class="fq-opt sub rec pv"><em class="tag">Most Popular</em><i class="ic spk" data-i="spark2"></i><span class="tx"><b>Subscription Plan</b><span><u>+600</u> shortlists · <u>11</u> benefits</span></span><span class="pr">Rp 800.000<i class="ic s" data-i="chev-r"></i></span></div>
+<div class="fq-opt pv add"><span class="lk"><img src="assets/glints-ft-addon-s.svg" width="26" height="28" alt=""></span><span class="tx"><b>Add-on Quota</b><span><b>+50</b> shortlists</span></span><span class="pr">Rp 150.000<i class="ic s" data-i="chev-r"></i></span></div>
+                                </div>
+                            </div>
+                            <div class="ft-feat">
+                                <div class="fl">
+                                    <div class="ftabs"><span class="on">All Features</span><span>Purchased</span></div>
+                                    <div class="fi"><span class="art"><img class="a-vip" src="assets/glints-ft-vip.svg" width="56" height="39" alt=""></span><span class="ct"><span class="tt"><b>VIP</b><em class="bdg">20 OFF · LIMITED-TIME OFFER</em></span><span class="d">Unlock exclusive features and get higher Shortlist Limit!</span></span><span class="cr"><img src="assets/glints-ft-star-s.svg" width="16" height="16" alt="">180<i class="ic l" data-i="chev-r"></i></span></div>
+                                    <div class="fi"><span class="art"><img class="a-boost" src="assets/glints-ft-boost.svg" width="49" height="54" alt=""></span><span class="ct"><span class="tt"><b>Job Boost</b></span><span class="d">Need more candidates? Boost your job now!</span></span><span class="cr"><img src="assets/glints-ft-star-s.svg" width="16" height="16" alt="">180<i class="ic l" data-i="chev-r"></i></span></div>
+                                    <div class="fi"><span class="art"><img class="a-match" src="assets/glints-ft-matches.svg" width="54" height="54" alt=""></span><span class="ct"><span class="tt"><b>Candidate Matches</b></span><span class="d">Trouble finding the right candidate? Discover matching candidates!</span></span><span class="cr"><img src="assets/glints-ft-star-s.svg" width="16" height="16" alt="">60<i class="ic l" data-i="chev-r"></i></span></div>
+                                    <div class="fi ft-addrow"><span class="art"><img class="a-lock" src="assets/glints-ft-addon.svg" width="45" height="48" alt=""></span><span class="ct"><span class="tt"><b>Add-on Quota</b><em class="bdg">NEW</em></span><span class="d">Increase your Shortlist Limit to reach more candidates.</span></span><span class="cr"><img src="assets/glints-ft-star-s.svg" width="16" height="16" alt="">150<i class="ic l" data-i="chev-r"></i></span></div>
+                                    <div class="fi"><span class="art"><img class="a-cv" src="assets/glints-ft-cvfinder.svg" width="42" height="54" alt=""><img class="a-lens" src="assets/glints-ft-cvfinder-lens.svg" width="18" height="20" alt=""></span><span class="ct"><span class="tt"><b>CV Finder</b></span><span class="d">Can’t Find Suitable Candidates? Discover and connect instantly!</span></span><span class="cr"><img src="assets/glints-ft-star-s.svg" width="16" height="16" alt="">150<i class="ic l" data-i="chev-r"></i></span></div>
+                                </div>
+                                <div class="fr">
+                                    <div class="box">
+                                        <span class="bh">Glints Credits<img src="assets/glints-ft-info.svg" width="24" height="24" alt=""></span>
+                                        <span class="big"><img src="assets/glints-ft-star.svg" width="32" height="32" alt=""><b>450</b><span class="btn">Top Up</span></span>
+                                        <small>150 Credits will expire on August 5, 2025</small>
+                                    </div>
+                                    <div class="box">
+                                        <span class="bh">Current Plan</span>
+                                        <span class="big"><img src="assets/glints-ft-scale.svg" width="32" height="32" alt=""><b>Scale</b><span class="btn">View</span></span>
+                                        <small>Next auto renewal date: May 30, 2025<br>4 / 7 active job slots are in use</small>
+                                    </div>
+                                    <div class="box links">
+                                        <span><img src="assets/glints-ft-hist.svg" width="24" height="24" alt="">Payment History<em>Pending</em><i class="ic l" data-i="chev-r"></i></span>
+                                        <span><img src="assets/glints-ft-brief.svg" width="24" height="24" alt="">Active Jobs<i class="ic l" data-i="chev-r"></i></span>
+                                        <span><img src="assets/glints-ft-credits.svg" width="24" height="24" alt="">Credit History<i class="ic l" data-i="chev-r"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="fq-dim ft-adim"></div>
+                            <div class="ft-add">
+                                <div class="ah">Add-on Quota<i class="ic l" data-i="x"></i></div>
+                                <div class="ab">
+                                    <div class="al">
+                                        <b>Usage</b>
+                                        <span class="sub">Increase Shortlist Quota by purchasing additional one-time Shortlist.</span>
+                                        <div class="uses">
+                                            <div class="u"><b>Chat &amp;<br>shortlist candidates</b><span class="ill chat"><i class="b1"></i><i class="b2"></i><img src="assets/glints-ft-avatar.png" width="24" height="24" alt=""><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></span></div>
+                                            <div class="u"><b>Unlock<br>contact details</b><span class="ill contact"><img class="w" src="assets/glints-ft-wa.svg" width="25" height="25" alt=""><img class="m" src="assets/glints-ft-mail.svg" width="26" height="20" alt=""><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></span></div>
+                                            <div class="u"><b>Access<br>shared resumes</b><span class="ill resume"><img src="assets/glints-ft-resume.svg" width="175" height="152" alt=""></span></div>
+                                        </div>
+                                        <b class="how">How it Works?</b>
+                                        <ul><li>Adds additional Shortlist on top of your shorlist quota.</li><li>Shortlist is used once per candidate.</li><li>Unused Shortlist expire after 30 days. No reset daily.</li></ul>
+                                    </div>
+                                    <div class="ar">
+                                        <b>Select Package</b>
+                                        <div class="pk on"><span class="pt"><em>Recommended</em><b>50 Shortlists</b><span>Rp 150.000 / <img src="assets/glints-ft-star-s.svg" width="12" height="12" alt=""><b>150</b></span></span><span class="rd"><img src="assets/glints-ft-radio-on.svg" width="18" height="18" alt=""></span><small>Valid for 30 days</small></div>
+                                        <div class="pk"><span class="pt"><b>100 Shortlists</b><span>Rp 220.000 / <img src="assets/glints-ft-star-s.svg" width="12" height="12" alt=""><b>220</b></span></span><span class="rd"><img src="assets/glints-ft-radio-off.svg" width="20" height="20" alt=""></span><small>Valid for 30 days</small></div>
+                                        <div class="af"><span>Available credits</span><span class="cr"><img src="assets/glints-ft-star-s.svg" width="12" height="12" alt="">150</span></div>
+                                        <span class="pay">Pay with Credits</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <ol class="sc-steps" aria-label="Where employers meet the monthly quota">
-                        <li><button type="button" data-i="0">Shortlisting candidate</button></li>
-                        <li><button type="button" data-i="1">Screening profile</button></li>
-                        <li><button type="button" data-i="2">Chat and Invite</button></li>
-                        <li><button type="button" data-i="3">Purchase product</button></li>
-                        </ol>
                     </div>
                 </div>
-            </div>
+                <div class="ft-tabs" role="tablist" aria-label="Where employers meet the paywall">
+                    <button type="button" role="tab" class="is-on" aria-selected="true" data-go=".ft-wa" data-focus="20,300,560" data-cap="From the table: the paywall opens where they tried to reach the candidate.">Shortlisting candidate</button>
+                    <button type="button" role="tab" aria-selected="false" data-go=".ft-name" data-focus="110,190,620" data-cap="On a profile: the paywall sits at the top, before contact details and the resume.">Screening profile</button>
+                    <button type="button" role="tab" aria-selected="false" data-go=".ft-cb" data-focus="700,300,500" data-cap="In chat: the paywall slides up inside the conversation.">Chat and Invite</button>
+                    <button type="button" role="tab" aria-selected="false" data-go=".ft-addrow" data-focus="100,190,700" data-cap="On the plans page: Add-on Quota sits next to VIP, as a one-time top-up for any plan." data-noplan>Purchase product</button>
+                </div>
+                <p class="proto-cap" aria-live="polite"></p>
+            </figure>
 
             <p>Fourth, a quota tracker. With quota now coming from several sources, employers need to see what they have before they hit the limit. So I turned the old Your Benefits page into a quota tracker: one total, with each source and its expiry underneath. It's a global entry, so employers can check their quota from anywhere, and a short tooltip explains the change the first time they see it.</p>
 
@@ -659,6 +839,6 @@
         window.addEventListener('load', all); all();
     })();
     </script>
-    <script src="script.js?v=20261130crop"></script>
+    <script src="script.js?v=20261201ft"></script>
 </body>
 </html>
