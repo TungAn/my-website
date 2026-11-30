@@ -1071,3 +1071,91 @@ function initNumberGlow() {
 }
 
 document.addEventListener('DOMContentLoaded', initNumberGlow);
+
+// Annotated screenshots on desktop: live callouts beside the image.
+// Reads the pins (where each note points, in % of the image) and the notes list, puts each note in the
+// side column nearest its pin, keeps the number badges in one column next to the image, and draws a
+// leader line from each badge to a dot on the element. Phones keep the pins and the list instead.
+function initAnnoCallouts() {
+    const wraps = [...document.querySelectorAll('.case-study-image .anno-wrap')];
+    if (!wraps.length) return;
+    const desk = window.matchMedia('(min-width: 768px)');
+    const NS = 'http://www.w3.org/2000/svg';
+
+    const layout = (wrap) => {
+        wrap.querySelectorAll('.anno-call, .anno-lines').forEach((e) => e.remove());
+        if (!desk.matches) return;
+        const img = wrap.querySelector('picture img');
+        const list = wrap.parentElement.querySelector('ol.anno-m');
+        if (!img || !list || !img.complete || !img.naturalWidth) return;
+        const notes = [...list.children].map((li) => li.textContent);
+        const pins = [...wrap.querySelectorAll('.anno-pin')].map((p) => [parseFloat(p.style.left), parseFloat(p.style.top)]);
+        const W = wrap.getBoundingClientRect(), I = img.getBoundingClientRect();
+        const cs = getComputedStyle(wrap);
+        const gap = parseFloat(cs.columnGap) || 24;
+        const pad = parseFloat(cs.paddingLeft) || 16;
+        const iL = I.left - W.left, iT = I.top - W.top, iR = iL + I.width;
+        const col = { l: [pad, iL - gap], r: [iR + gap, W.width - pad] };
+
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'anno-lines');
+        svg.setAttribute('aria-hidden', 'true');
+        wrap.appendChild(svg);
+
+        const items = notes.map((text, i) => {
+            const [x, y] = pins[i] || [50, 50];
+            return { i, text, side: x < 50 ? 'l' : 'r', px: iL + (I.width * x) / 100, py: iT + (I.height * y) / 100 };
+        });
+        ['l', 'r'].forEach((side) => {
+            // 1. place each note at its pin, pushing down past the one above
+            let floor = 6;
+            const placed = items.filter((it) => it.side === side).sort((a, b) => a.py - b.py).map((it) => {
+                const el = document.createElement('div');
+                el.className = 'anno-call ' + side;
+                el.setAttribute('aria-hidden', 'true');
+                el.innerHTML = `<b>${it.i + 1}</b><span></span>`;
+                el.querySelector('span').textContent = it.text;
+                el.style.left = col[side][0] + 'px';
+                el.style.width = Math.max(col[side][1] - col[side][0], 80) + 'px';
+                wrap.appendChild(el);
+                const badge = el.querySelector('b').getBoundingClientRect();
+                const off = badge.top - el.getBoundingClientRect().top + badge.height / 2;
+                const top = Math.max(it.py - off, floor);
+                floor = top + el.offsetHeight + 10;
+                return { it, el, off, top, h: el.offsetHeight };
+            });
+            // 2. if the last note runs past the panel, nudge notes up from the bottom
+            let ceil = W.height - 6;
+            for (let k = placed.length - 1; k >= 0; k--) {
+                const p = placed[k];
+                if (p.top + p.h > ceil) p.top = Math.max(ceil - p.h, 6);
+                ceil = p.top - 10;
+            }
+            // 3. draw: badge -> just outside the image -> dot on the element
+            placed.forEach(({ it, el, off, top }) => {
+                el.style.top = top + 'px';
+                const by = top + off;
+                const bx = side === 'l' ? col.l[1] + 4 : col.r[0] - 4;
+                const ex = side === 'l' ? iL - 6 : iR + 6;
+                const path = document.createElementNS(NS, 'path');
+                path.setAttribute('d', `M${bx},${by} L${ex},${by} L${it.px},${it.py}`);
+                svg.appendChild(path);
+                const dot = document.createElementNS(NS, 'circle');
+                dot.setAttribute('cx', it.px); dot.setAttribute('cy', it.py); dot.setAttribute('r', 4);
+                svg.appendChild(dot);
+            });
+        });
+    };
+
+    const all = () => wraps.forEach(layout);
+    wraps.forEach((wrap) => {
+        const img = wrap.querySelector('picture img');
+        if (img && !img.complete) img.addEventListener('load', () => layout(wrap), { once: true });
+        if ('ResizeObserver' in window) new ResizeObserver(() => layout(wrap)).observe(wrap);
+    });
+    desk.addEventListener('change', all);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+    all();
+}
+
+document.addEventListener('DOMContentLoaded', initAnnoCallouts);

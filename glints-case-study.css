@@ -1467,8 +1467,9 @@
     .sc-steps button { padding: 0.4rem 0.25rem; font-size: 0.6875rem; white-space: normal; }
 }
 
-/* Screenshots: a tighter crop on phones (via <picture>), and the magenta notes baked into the
-   desktop image become readable text under it */
+/* Annotated screenshots: one clean image, cropped to the screen's edge, at every size. Phones get
+   numbered orange pins on the elements and a quiet list under the image; desktop gets live callouts
+   (script.js). Each <img> carries --crop-r, its screen's corner radius as a percentage. */
 .case-study-image picture { display: block; }
 .anno-m { display: none; }
 @media (max-width: 767px) {
@@ -1476,29 +1477,28 @@
         display: grid; gap: 0.45rem; margin: 0.9rem 0.9rem 0.2rem; padding: 0; list-style: none; counter-reset: anno;
     }
     .case-study .case-study-image ol.anno-m li {
-        position: relative; margin: 0; padding: 0 0 0 1.1rem; font-size: 0.8125rem; line-height: 1.45; color: #d4148f;
+        position: relative; margin: 0; padding: 0 0 0 1.1rem; font-size: 0.8125rem; line-height: 1.5; color: var(--secondary-color);
     }
     .case-study .case-study-image ol.anno-m li::before {
-        content: ''; position: absolute; left: 0.1rem; top: 0.5em; width: 7px; height: 7px; border-radius: 50%; background: #ee1aa6;
+        content: ''; position: absolute; left: 0.1rem; top: 0.5em; width: 7px; height: 7px; border-radius: 50%;
     }
-    [data-theme='dark'] .case-study .case-study-image ol.anno-m li { color: #ff6cc9; }
 }
 
-/* phones: the leftover note dots become numbered pins that match the numbered notes */
+/* phones: numbered orange pins on the elements, matching the numbered notes */
 .anno-wrap { position: relative; }
 .anno-pins { display: none; }
 @media (max-width: 767px) {
     .anno-pins { display: block; position: absolute; inset: 0; pointer-events: none; }
     .anno-pin {
         position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center;
-        width: 18px; height: 18px; border-radius: 50%; background: #ee1aa6; color: #fff;
-        font-size: 10px; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2px #fff;
+        width: 18px; height: 18px; border-radius: 50%; background: var(--highlight-color); color: #fff;
+        font-size: 10px; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2px #fff, 0 2px 8px rgba(255, 107, 0, 0.45);
     }
     .case-study .case-study-image ol.anno-m { counter-reset: anno; }
     .case-study .case-study-image ol.anno-m li { counter-increment: anno; padding-left: 1.6rem; }
     .case-study .case-study-image ol.anno-m li::before {
-        content: counter(anno); left: 0; top: 0.12em; width: 18px; height: 18px; display: grid; place-items: center;
-        font-size: 10px; font-weight: 700; color: #fff;
+        content: counter(anno); left: 0; top: 0.1em; width: 18px; height: 18px; display: grid; place-items: center; box-sizing: border-box;
+        font-size: 10px; font-weight: 700; color: var(--highlight-color); background: none; border: 1px solid rgba(255, 122, 26, 0.55);
     }
 }
 
@@ -1538,14 +1538,14 @@
     .decision .wf .arrow { margin: 1.1rem 0 1.2rem; transform: rotate(90deg); }
 }
 
-/* Phones: screenshots sit on the same grey canvas as the desktop images, with room around them,
-   and the note pins sit on the screen's edge instead of on its content */
+/* Phones: screenshots sit on one grey canvas, cropped to the screen's edge, with a light shadow */
 @media (max-width: 767px) {
     .case-study-image > picture, .case-study-image .anno-wrap, .scrolly .sc-slides {
         padding: 16px; background: #e5e5e5; border-radius: calc(var(--border-radius) - 1px);
     }
     .case-study-image .anno-wrap > picture { padding: 0; background: none; }
-    .case-study .case-study-image picture img, .scrolly .sc-slide img { border-radius: 8px; }
+    .case-study .case-study-image picture img, .scrolly .sc-slide img { border-radius: var(--crop-r, 8px); }
+    .case-study .case-study-image img[style*="--crop-r"], .scrolly .sc-slide img[style*="--crop-r"] { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
     .anno-pins { inset: 16px; }
 }
 
@@ -1756,4 +1756,29 @@ svg :is([fill="#fde4d0"], [fill="#fbd8bd"], [fill="#fff4ec"]) { fill: var(--g-o-
     .proto-stage { aspect-ratio: var(--ar-m, var(--ar, 16 / 9)); }
     .proto.is-phone .proto-stage { aspect-ratio: var(--ar); }
     .proto-hot { left: var(--xm, var(--x)); top: var(--ym, var(--y)); }
+}
+
+/* ===== Desktop: live callouts beside the screenshot =====
+   script.js reads the pins and notes, then places each note in the side column nearest its pin.
+   Number badges sit in one column next to the image; text runs away from it; a leader line goes
+   from the badge to a dot on the element. */
+@media (min-width: 768px) {
+    .case-study .case-study-image .anno-wrap {
+        display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 2.5fr) minmax(0, 0.85fr); column-gap: 1.25rem;
+        padding: 2rem 0.9rem; background: #e5e5e5; border-radius: calc(var(--border-radius) - 1px);
+    }
+    .case-study .case-study-image .anno-wrap > picture { grid-column: 2; }
+    .case-study .case-study-image .anno-wrap img { border-radius: var(--crop-r, 8px); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
+    .anno-call {
+        position: absolute; display: flex; gap: 0.5rem; align-items: flex-start;
+        font-family: var(--font-text); font-size: 0.8125rem; line-height: 1.45; color: #3d3d3a;
+    }
+    .anno-call b {
+        flex: none; width: 18px; height: 18px; margin-top: 0.05rem; border-radius: 50%; display: grid; place-items: center;
+        font-size: 10px; font-weight: 700; line-height: 1; color: #fff; background: var(--highlight-color);
+    }
+    .anno-call.l { flex-direction: row-reverse; text-align: right; }
+    .anno-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .anno-lines path { fill: none; stroke: var(--highlight-color); stroke-width: 1.5; stroke-linejoin: round; }
+    .anno-lines circle { fill: var(--highlight-color); stroke: #fff; stroke-width: 2; }
 }
