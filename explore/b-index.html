@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Concept B · Index</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* B · Index: type is the visual. A big numbered list of the work, and each row shows its screen on hover. */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; padding: clamp(3rem, 8vh, 5rem) clamp(1.25rem, 4vw, 3rem) 2rem; }
+.top h1 { margin: 0; max-width: 20ch; font: 500 clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem)/1.2 var(--display); letter-spacing: -0.025em; color: var(--ink2); }
+.top h1 b { color: var(--ink); font-weight: 500; }
+.top .now { text-align: right; color: var(--ink2); font-size: 0.875rem; line-height: 1.7; }
+.top .now b { color: var(--ink); font-weight: 500; }
+
+.list { list-style: none; margin: 0; padding: 0 clamp(1.25rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+.list li { border-bottom: 1px solid var(--line); }
+.list a { position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 15rem 6rem; gap: 1.5rem; align-items: baseline; padding: clamp(1.4rem, 3vh, 2.2rem) 0; }
+.list .n { font: 500 0.875rem var(--display); color: var(--ink2); }
+.list h2 { margin: 0; font: 500 clamp(2rem, 0.9rem + 4.4vw, 5rem)/0.98 var(--display); letter-spacing: -0.035em; transition: color 0.3s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.list .d { color: var(--ink2); font-size: 0.9375rem; line-height: 1.55; }
+.list .yr { text-align: right; color: var(--ink2); font-size: 0.875rem; }
+.list a:hover h2 { color: var(--accent); transform: translateX(0.6rem); }
+.list .d, .list .yr { transition: opacity 0.3s ease; }
+.list:has(a:hover) .d, .list:has(a:hover) .yr { opacity: 0; }
+.list:has(a:hover) a:not(:hover) h2 { color: color-mix(in srgb, var(--ink) 30%, transparent); }
+
+/* The floating preview */
+.peek { position: fixed; left: 0; top: 0; z-index: 40; width: min(34vw, 460px); aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(0.85) rotate(-3deg); transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+.peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
+.peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s ease; }
+.peek img.on { opacity: 1; }
+
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 5rem clamp(1.25rem, 4vw, 3rem) 6rem; background: var(--line); border: 1px solid var(--line); }
+.strip div { padding: 1.75rem; background: var(--bg); }
+.strip h4 { margin: 0.6rem 0 0.4rem; font: 600 1.0625rem var(--display); letter-spacing: -0.015em; }
+.strip p { margin: 0; color: var(--ink2); font-size: 0.9375rem; line-height: 1.6; }
+@media (max-width: 860px) {
+  .top { grid-template-columns: 1fr; } .top .now { text-align: left; }
+  .list a { grid-template-columns: 2.5rem minmax(0, 1fr); } .list .d { grid-column: 2; } .list .yr { display: none; }
+  .peek { display: none; }
+  .strip { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="c-bar"><a class="me" href="../"><img src="../assets/ta-logo.svg" alt="">Tung An</a><nav><a href="#work">Work</a><a href="#also">Experience</a><a href="#contact">Contact</a></nav><button class="tg" type="button">Theme</button></header>
+
+<section class="top">
+  <h1><b>Tung An</b>, lead product designer for B2B and marketplace products. I find the right problem in data and research, then design a fix engineers can build.</h1>
+  <div class="now"><span class="c-label">Now</span><br><b>Design Lead, Glints</b><br>Southeast Asia</div>
+</section>
+
+<ol class="list" id="work">
+  <li><a href="../glints-shortlist-quota" data-img="0"><span class="n">01</span><h2>Shortlist Quota</h2><span class="d">One monthly quota per company almost doubled the share of employers who bought.</span><span class="yr">2025–26</span></a></li>
+  <li><a href="../glints-employer-workspace" data-img="1"><span class="n">02</span><h2>Employer Workspace</h2><span class="d">Screening one candidate took five screens. The redesign brings it into one, built and through internal testing.</span><span class="yr">2025–26</span></a></li>
+  <li><a href="../glints-case-study" data-img="2"><span class="n">03</span><h2>Chat to Apply</h2><span class="d">Starting with a chat instead of a resume got applications processed faster.</span><span class="yr">2022–23</span></a></li>
+  <li><a href="../lazada-case-study" data-img="3"><span class="n">04</span><h2>Lazada Payments</h2><span class="d">Wallet adoption rose 17% and cash-on-delivery fell 14%, across six markets.</span><span class="yr">2018</span></a></li>
+</ol>
+
+<div class="peek" aria-hidden="true">
+  <img src="../assets/glints-quota-slide-1.jpg" alt="">
+  <img src="../assets/glints-ws-after-table-m.jpg?v=crop1" alt="">
+  <img src="../assets/glints-1.jpg" alt="">
+  <img src="../assets/laz-1.jpg" alt="">
+</div>
+
+<section class="strip" id="also">
+  <div><span class="c-label">Also at Glints</span><h4>Employer app</h4><p>Small business owners hire on their own, often from their phone. I led the pilot as both PM and designer.</p></div>
+  <div><span class="c-label">Also at Glints</span><h4>1-Tap Apply</h4><p>One-tap apply instead of bulk or auto apply. After an A/B test, it rolled out to all users.</p></div>
+  <div><span class="c-label">Also at Glints</span><h4>Glints app in Vietnam</h4><p>Launched it as designer and PM: the candidate app, the employer web and the app's metrics.</p></div>
+</section>
+
+<footer class="c-foot" id="contact"><h2>If you're hiring, or want to talk about designing B2B products, I'd like to hear from you.</h2><div class="links"><a href="https://linkedin.com/in/tungan">LinkedIn</a><a href="mailto:tungan159@gmail.com">Email me</a></div></footer>
+<script src="shared.js"></script>
+<script>
+(function () {
+  var peek = document.querySelector('.peek'), imgs = peek.querySelectorAll('img');
+  var x = 0, y = 0, px = 0, py = 0, raf = 0;
+  function loop() { px += (x - px) * 0.18; py += (y - py) * 0.18; peek.style.left = px + 'px'; peek.style.top = py + 'px'; raf = Math.abs(x - px) + Math.abs(y - py) > 0.5 ? requestAnimationFrame(loop) : 0; }
+  document.querySelectorAll('.list a').forEach(function (a) {
+    a.addEventListener('mouseenter', function () { imgs.forEach(function (im, i) { im.classList.toggle('on', i == a.dataset.img); }); peek.classList.add('on'); });
+    a.addEventListener('mouseleave', function () { peek.classList.remove('on'); });
+  });
+  document.addEventListener('mousemove', function (e) { x = window.innerWidth * 0.72; y = Math.min(Math.max(e.clientY, 200), window.innerHeight - 200); if (!raf) raf = requestAnimationFrame(loop); });
+})();
+</script>
+</body>
+</html>

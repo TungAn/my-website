@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Concept C · Stage</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* C · Stage: the hero is the work. Real screens layered in perspective, moving with the pointer. */
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 2rem; min-height: calc(100vh - 62px); padding: 3rem clamp(1.25rem, 4vw, 3rem); overflow: hidden; }
+.stage::before { content: ''; position: absolute; right: -10%; top: 10%; width: 70vw; height: 70vw; border-radius: 50%; background: radial-gradient(circle, rgba(255, 122, 26, 0.16), transparent 62%); pointer-events: none; }
+.copy { position: relative; z-index: 2; }
+.copy h1 { margin: 0 0 1.5rem; font: 500 clamp(2.4rem, 1.2rem + 4vw, 4.75rem)/1 var(--display); letter-spacing: -0.035em; }
+.copy p { margin: 0 0 2rem; max-width: 36ch; font-size: 1.125rem; line-height: 1.6; color: var(--ink2); }
+.copy p b { color: var(--ink); font-weight: 500; }
+.copy .cta { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.3rem; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 500; }
+
+.scene { position: relative; height: min(72vh, 640px); perspective: 1600px; }
+.rig { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(14deg + var(--ry, 0deg))) rotateY(calc(-22deg + var(--rx, 0deg))) rotateZ(4deg); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.sheet { position: absolute; border-radius: 12px; overflow: hidden; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06); background: #fff; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.sheet img { width: 100%; height: 100%; object-fit: cover; }
+.s1 { left: 0; top: 8%; width: 74%; aspect-ratio: 16 / 9; transform: translateZ(0); }
+.s2 { left: 34%; top: 36%; width: 62%; aspect-ratio: 16 / 9; transform: translateZ(90px); }
+.s3 { left: 10%; top: 54%; width: 46%; aspect-ratio: 4 / 3; transform: translateZ(170px); }
+.s3 img { object-position: 62% center; }
+.tag { position: absolute; z-index: 3; padding: 0.45rem 0.8rem; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink2); white-space: nowrap; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+.tag b { color: var(--ink); font-weight: 500; }
+.t1 { right: 2%; top: 4%; } .t2 { right: -1%; top: 52%; } .t3 { left: 2%; bottom: 4%; }
+
+.rail-h { display: flex; justify-content: space-between; align-items: baseline; padding: 4rem clamp(1.25rem, 4vw, 3rem) 1.5rem; }
+.rail-h h2 { margin: 0; font: 500 clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem) var(--display); letter-spacing: -0.025em; }
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 34vw); gap: 1.25rem; overflow-x: auto; padding: 0 clamp(1.25rem, 4vw, 3rem) 2rem; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.card { scroll-snap-align: start; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: var(--bg2); border: 1px solid var(--line); }
+.card .im { aspect-ratio: 4 / 5; overflow: hidden; }
+.card .im img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center); transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.card:hover .im img { transform: scale(1.05); }
+.card .tx { padding: 1.25rem 1.25rem 1.5rem; }
+.card h3 { margin: 0.4rem 0 0.5rem; font: 500 1.375rem/1.2 var(--display); letter-spacing: -0.025em; }
+.card p { margin: 0; color: var(--ink2); font-size: 0.9375rem; line-height: 1.55; }
+@media (max-width: 860px) {
+  .stage { grid-template-columns: 1fr; min-height: auto; }
+  .scene { height: 360px; }
+  .rail { grid-auto-columns: 80vw; }
+}
+@media (prefers-reduced-motion: reduce) { .rig { transition: none; } }
+</style>
+</head>
+<body>
+<header class="c-bar"><a class="me" href="../"><img src="../assets/ta-logo.svg" alt="">Tung An</a><nav><a href="#work">Work</a><a href="#contact">Contact</a></nav><button class="tg" type="button">Theme</button></header>
+
+<section class="stage">
+  <div class="copy">
+    <span class="c-label">Design Lead at Glints</span>
+    <h1>I design B2B and marketplace products.</h1>
+    <p>I help teams find <b>the right problem</b> in data and research, then design a fix <b>engineers can build</b>.</p>
+    <a class="cta" href="#work">See the work ↓</a>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="rig">
+      <div class="sheet s1"><img src="../assets/glints-ws-after-table-m.jpg?v=crop1" alt=""></div>
+      <div class="sheet s2"><img src="../assets/glints-quota-slide-1.jpg" alt=""></div>
+      <div class="sheet s3"><img src="../assets/glints-1.jpg" alt=""></div>
+    </div>
+    <span class="tag t1"><b>Employer Workspace</b> · five screens to one</span>
+    <span class="tag t2"><b>Shortlist Quota</b> · nearly 2× bought at the limit</span>
+    <span class="tag t3"><b>Chat to Apply</b> · chat first</span>
+  </div>
+</section>
+
+<div class="rail-h" id="work"><h2>Selected work</h2><span class="c-label">Scroll →</span></div>
+<div class="rail">
+  <a class="card" href="../glints-shortlist-quota" style="--pos: 30% center"><span class="im"><img src="../assets/glints-quota-slide-1.jpg" alt="Shortlist quota paywall"></span><span class="tx"><span class="c-label">Glints · 2025–26</span><h3>Shortlist Quota</h3><p>One monthly quota per company, with prices at the limit, almost doubled the share who bought.</p></span></a>
+  <a class="card" href="../glints-employer-workspace" style="--pos: 20% center"><span class="im"><img src="../assets/glints-ws-after-table-m.jpg?v=crop1" alt="Employer workspace candidate table"></span><span class="tx"><span class="c-label">Glints · 2025–26</span><h3>Employer Workspace</h3><p>Screening one candidate took five screens. Connecting evaluation around the table brought it into one.</p></span></a>
+  <a class="card" href="../glints-case-study" style="--pos: 40% center"><span class="im"><img src="../assets/glints-1.jpg" alt="Chat to apply on two phones"></span><span class="tx"><span class="c-label">Glints · 2022–23</span><h3>Chat to Apply</h3><p>Candidates dropped off at the resume step. Starting with a chat instead got their applications processed faster.</p></span></a>
+  <a class="card" href="../lazada-case-study" style="--pos: 40% center"><span class="im"><img src="../assets/laz-1.jpg" alt="The six markets of the Lazada payment revamp"></span><span class="tx"><span class="c-label">Lazada · 2018</span><h3>Payment Revamp</h3><p>Started with the market with the most payment methods, then scaled to six. Wallet adoption rose 17%.</p></span></a>
+</div>
+
+<footer class="c-foot" id="contact"><h2>If you're hiring, or want to talk about designing B2B products, I'd like to hear from you.</h2><div class="links"><a href="https://linkedin.com/in/tungan">LinkedIn</a><a href="mailto:tungan159@gmail.com">Email me</a></div></footer>
+<script src="shared.js"></script>
+<script>
+(function () {
+  var rig = document.querySelector('.rig'), scene = document.querySelector('.stage');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  scene.addEventListener('mousemove', function (e) {
+    var r = scene.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+    rig.style.setProperty('--rx', (nx * 10).toFixed(2) + 'deg'); rig.style.setProperty('--ry', (-ny * 8).toFixed(2) + 'deg');
+  });
+  scene.addEventListener('mouseleave', function () { rig.style.setProperty('--rx', '0deg'); rig.style.setProperty('--ry', '0deg'); });
+})();
+</script>
+</body>
+</html>

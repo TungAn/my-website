@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Concept A · Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* A · Showcase: the work leads. Big image panels, short hero, editorial rhythm. */
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; align-items: end; padding: clamp(4rem, 10vh, 7rem) clamp(1.25rem, 4vw, 3rem) 3rem; }
+.hero h1 { margin: 0; font: 500 clamp(2.5rem, 1.2rem + 4.6vw, 5.25rem)/1 var(--display); letter-spacing: -0.035em; }
+.hero h1 span { color: var(--ink2); }
+.hero p { margin: 0; font-size: 1.125rem; line-height: 1.6; color: var(--ink2); max-width: 34ch; }
+.hero p b { color: var(--ink); font-weight: 500; }
+
+.work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); padding: 1rem clamp(1.25rem, 4vw, 3rem) 6rem; }
+.case { position: relative; display: flex; flex-direction: column; gap: 1rem; }
+.case.w8 { grid-column: span 8; } .case.w4 { grid-column: span 4; } .case.w12 { grid-column: span 12; } .case.w6 { grid-column: span 6; }
+.case .img { position: relative; overflow: hidden; border-radius: 14px; background: var(--bg2); aspect-ratio: var(--ar, 16 / 10); }
+.case .img img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, center); transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.case:hover .img img { transform: scale(1.035); }
+.case .img.frame { display: block; padding: 4.5% 7% 0; background: #e7e6e2; }
+.case .img.frame img { height: auto; min-height: 112%; object-fit: cover; object-position: top center; border-radius: 10px 10px 0 0; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18); transform-origin: top center; }
+.case:hover .img.frame img { transform: translateY(-1.5%); }
+.case .img .tint { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.35)); opacity: 0; transition: opacity 0.4s ease; }
+.case:hover .img .tint { opacity: 1; }
+.case .meta { display: flex; justify-content: space-between; gap: 1.5rem; align-items: baseline; }
+.case h3 { margin: 0; font: 500 clamp(1.25rem, 1rem + 0.8vw, 1.75rem)/1.15 var(--display); letter-spacing: -0.025em; }
+.case .yr { flex: none; color: var(--ink2); font-size: 0.875rem; }
+.case p { margin: 0; max-width: 52ch; color: var(--ink2); line-height: 1.6; }
+.case .go { position: absolute; top: 1rem; right: 1rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.2rem; transform: scale(0.6); opacity: 0; transition: transform 0.35s ease, opacity 0.35s ease; }
+.case:hover .go { transform: none; opacity: 1; }
+.sec-h { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; margin: 2rem 0 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.sec-h h2 { margin: 0; font: 500 clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem)/1.1 var(--display); letter-spacing: -0.025em; }
+
+.also { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding: 0 clamp(1.25rem, 4vw, 3rem) 6rem; }
+.also h4 { margin: 0.75rem 0 0.4rem; font: 600 1.0625rem var(--display); letter-spacing: -0.015em; }
+.also p { margin: 0; color: var(--ink2); font-size: 0.9375rem; line-height: 1.6; }
+.also .n { color: var(--accent); font: 500 0.8125rem var(--display); }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .case.w8, .case.w4, .case.w6 { grid-column: span 12; }
+  .also { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="c-bar"><a class="me" href="../"><img src="../assets/ta-logo.svg" alt="">Tung An</a><nav><a href="#work">Work</a><a href="#also">Experience</a><a href="#contact">Contact</a></nav><button class="tg" type="button">Theme</button></header>
+
+<section class="hero">
+  <h1>Lead product designer <span>for B2B and marketplace products.</span></h1>
+  <p>I help teams find <b>the right problem</b> in data and research, then design a fix <b>engineers can build</b>. Now Design Lead at Glints.</p>
+</section>
+
+<section class="work" id="work">
+  <a class="case w8" href="../glints-shortlist-quota" style="--ar: 16/10; --pos: center 40%">
+    <span class="img"><img src="../assets/glints-quota-slide-1.jpg" alt="Glints candidate table with the shortlist quota paywall open"><i class="tint"></i></span>
+    <span class="go">→</span>
+    <span class="meta"><h3>Glints Shortlist Quota</h3><span class="yr">2025–26</span></span>
+    <p>Employers reposted jobs to get more shortlists. One monthly quota per company, with prices at the limit, almost doubled the share who bought.</p>
+  </a>
+  <a class="case w4" href="../glints-case-study" style="--ar: 4/5; --pos: 62% center">
+    <span class="img"><img src="../assets/glints-1.jpg" alt="Glints chat-first apply on two phones"><i class="tint"></i></span>
+    <span class="go">→</span>
+    <span class="meta"><h3>Glints Chat to Apply</h3><span class="yr">2022–23</span></span>
+    <p>Candidates dropped off at the resume step. Starting with a chat instead got their applications processed faster.</p>
+  </a>
+  <a class="case w12" href="../glints-employer-workspace" style="--ar: 21/9; --pos: center 20%">
+    <span class="img frame"><img src="../assets/glints-ws-after-table-m.jpg?v=crop1" alt="The new Glints employer candidate table"><i class="tint"></i></span>
+    <span class="go">→</span>
+    <span class="meta"><h3>Glints Employer Workspace</h3><span class="yr">2025–26</span></span>
+    <p>Screening one candidate took five screens. Connecting evaluation around the table brought it into one, now built and through internal testing.</p>
+  </a>
+  <a class="case w12" href="../lazada-case-study" style="--ar: 21/8; --pos: center 45%">
+    <span class="img"><img src="../assets/laz-1.jpg" alt="The six Southeast Asian markets of the Lazada payment revamp"><i class="tint"></i></span>
+    <span class="go">→</span>
+    <span class="meta"><h3>Lazada Payment Revamp</h3><span class="yr">2018</span></span>
+    <p>We started with the market that had the most payment methods, then scaled to six. Wallet adoption rose 17% and cash-on-delivery fell 14%.</p>
+  </a>
+</section>
+
+<section class="also" id="also">
+  <div><span class="n">Also at Glints</span><h4>Employer app</h4><p>Small business owners hire on their own, often from their phone, so chat fits them naturally. I led the pilot as both PM and designer.</p></div>
+  <div><span class="n">Also at Glints</span><h4>1-Tap Apply</h4><p>I proposed one-tap apply instead of bulk or auto apply, to grow applications without mass applying. After an A/B test, it rolled out to all users.</p></div>
+  <div><span class="n">Also at Glints</span><h4>Glints app in Vietnam</h4><p>I joined to launch it as designer and PM, designing the candidate app and the employer web, and defining the app's metrics.</p></div>
+</section>
+
+<footer class="c-foot" id="contact"><h2>If you're hiring, or want to talk about designing B2B products, I'd like to hear from you.</h2><div class="links"><a href="https://linkedin.com/in/tungan">LinkedIn</a><a href="mailto:tungan159@gmail.com">Email me</a></div></footer>
+<script src="shared.js"></script>
+</body>
+</html>
